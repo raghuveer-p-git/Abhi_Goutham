@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Reports & Exports | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Exportable Performance Reports</h1>
+        <p class="text-muted small mb-0">Generate real-time PDF, Excel (.xlsx), or CSV reports directly from the SQLite database.</p>
+      </div>
+      <a href="{{ url_for('analytics.analytics_page') }}" class="btn btn-outline-glass btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back to Analytics
+      </a>
+    </div>
+
+    <div class="row g-3 mt-3">
+      <div class="col-12 col-md-4">
+        <div class="p-3 rounded-3 border h-100 d-flex flex-column justify-content-between" style="background: var(--bg-subtle);">
+          <div>
+            <div class="fw-bold mb-1"><i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> PDF Executive Report</div>
+            <p class="small text-muted">Formatted multi-row summary table ready for management review.</p>
+          </div>
+          <a href="{{ url_for('analytics.export_report', fmt='pdf') }}" class="btn btn-electric btn-sm">Download PDF</a>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="p-3 rounded-3 border h-100 d-flex flex-column justify-content-between" style="background: var(--bg-subtle);">
+          <div>
+            <div class="fw-bold mb-1"><i class="bi bi-file-earmark-excel-fill text-success me-1"></i> Excel Workbook (.xlsx)</div>
+            <p class="small text-muted">Styled spreadsheet with auto-fitted columns and probability metrics.</p>
+          </div>
+          <a href="{{ url_for('analytics.export_report', fmt='xlsx') }}" class="btn btn-outline-glass btn-sm">Download Excel</a>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="p-3 rounded-3 border h-100 d-flex flex-column justify-content-between" style="background: var(--bg-subtle);">
+          <div>
+            <div class="fw-bold mb-1"><i class="bi bi-filetype-csv text-primary me-1"></i> Raw CSV Export</div>
+            <p class="small text-muted">Portable comma-separated dataset for external BI or audit tools.</p>
+          </div>
+          <a href="{{ url_for('analytics.export_report', fmt='csv') }}" class="btn btn-outline-glass btn-sm">Download CSV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <h2 class="h6 fw-bold mb-3">Live Database Report Preview ({{ summary.base.employees|length }} Employees)</h2>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr class="small text-muted text-uppercase">
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Exp (Yrs)</th>
+            <th>Attendance</th>
+            <th>Productivity</th>
+            <th>Evaluation</th>
+            <th>Latest Category</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in summary.base.employees %}
+          <tr>
+            <td class="fw-bold">{{ e.employee_code }}</td>
+            <td>{{ e.name }}</td>
+            <td>{{ e.department }}</td>
+            <td>{{ e.experience_years }}</td>
+            <td>{{ e.attendance_pct }}%</td>
+            <td>{{ e.productivity_pct }}%</td>
+            <td>{{ e.evaluation_score }}</td>
+            <td>
+              {% if e.latest_category %}
+                {% set slug = e.latest_category|lower|replace(' ', '-') %}
+                <span class="badge-category badge-{{ slug }}">{{ e.latest_category }}</span>
+              {% else %}
+                <span class="badge-category badge-pending">Pending</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="8" class="text-center text-muted py-4">No employee records available.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

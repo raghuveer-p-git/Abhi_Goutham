@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Employee Performance Classification System - Core Theme & Design Tokens
+   ========================================================================== */
+
+:root {
+  --navy-950: #090f1f;
+  --navy-900: #0f172a;
+  --navy-800: #1e293b;
+  --navy-700: #334155;
+  --electric-600: #2563eb;
+  --electric-500: #3b82f6;
+  --electric-400: #60a5fa;
+  --purple-600: #7c3aed;
+  --purple-500: #8b5cf6;
+  --success-500: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.14);
+  --info-500: #2563eb;
+  --info-soft: rgba(37, 99, 235, 0.14);
+  --warning-500: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+  --danger-500: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+
+  --bg-page: #f3f6fb;
+  --bg-surface: rgba(255, 255, 255, 0.84);
+  --bg-surface-solid: #ffffff;
+  --bg-subtle: #eef2f8;
+  --bg-sidebar: linear-gradient(180deg, #0b1329 0%, #111c3a 55%, #16183d 100%);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: rgba(148, 163, 184, 0.24);
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-glow: 0 12px 30px rgba(37, 99, 235, 0.18);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --sidebar-width: 268px;
+}
+
+[data-theme="dark"] {
+  --bg-page: #070d1b;
+  --bg-surface: rgba(17, 25, 47, 0.82);
+  --bg-surface-solid: #11192f;
+  --bg-subtle: rgba(30, 41, 59, 0.65);
+  --bg-sidebar: linear-gradient(180deg, #050914 0%, #0b132b 60%, #131135 100%);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: rgba(148, 163, 184, 0.16);
+  --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --shadow-glow: 0 14px 36px rgba(59, 130, 246, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Water ripple canvas sits behind UI and never blocks interaction */
+#water-ripple-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-shell,
+.auth-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glassmorphism surfaces */
+.glass-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+/* Buttons & inputs */
+.btn-electric {
+  background: linear-gradient(135deg, var(--electric-600), var(--purple-600));
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.58rem 1.15rem;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-electric:hover,
+.btn-electric:focus {
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.3);
+}
+
+.btn-outline-glass {
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.btn-outline-glass:hover {
+  border-color: var(--electric-500);
+  color: var(--electric-500);
+  background: var(--bg-subtle);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--bg-surface-solid);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bg-surface-solid);
+  color: var(--text-primary);
+  border-color: var(--electric-500);
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.18);
+}
+
+[data-theme="dark"] .table {
+  color: var(--text-primary);
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.02);
+  --bs-table-hover-bg: rgba(59, 130, 246, 0.08);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-content {
+  background-color: var(--bg-surface-solid);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .btn-close {
+  filter: invert(1);
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Performance category badges (color-coded) */
+.badge-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.badge-excellent {
+  background: var(--success-soft);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+[data-theme="dark"] .badge-excellent { color: #34d399; }
+
+.badge-good {
+  background: var(--info-soft);
+  color: #2563eb;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+[data-theme="dark"] .badge-good { color: #60a5fa; }
+
+.badge-average {
+  background: var(--warning-soft);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+[data-theme="dark"] .badge-average { color: #fbbf24; }
+
+.badge-needs-improvement {
+  background: var(--danger-soft);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+[data-theme="dark"] .badge-needs-improvement { color: #f87171; }
+
+.badge-pending {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+/* Progress bars */
+.metric-progress {
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.metric-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bg-gradient-brand {
+  background: linear-gradient(135deg, var(--electric-600), var(--purple-600));
+}
+
+.disclaimer-banner {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.09), rgba(124, 58, 237, 0.09));
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}

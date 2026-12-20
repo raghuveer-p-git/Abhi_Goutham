@@ -1,0 +1,374 @@
+{
+  "selected_model": "Logistic Regression",
+  "selection_criterion": "5-Fold Stratified Cross-Validation Macro F1 on Training Split",
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-17 14:20:26",
+  "dataset_metadata": {
+    "row_count": 1200,
+    "missing_values_imputed": {
+      "attendance_pct": 0,
+      "productivity_pct": 0,
+      "experience_years": 0,
+      "evaluation_score": 0
+    },
+    "invalid_labels_dropped": 0,
+    "class_distribution": {
+      "Excellent": 295,
+      "Good": 358,
+      "Average": 340,
+      "Needs Improvement": 207
+    },
+    "dataset_source": "Synthetic Demonstration Dataset (data/employee_dataset.csv)",
+    "is_synthetic": true
+  },
+  "limitations": [
+    "Initial training uses a synthetic demonstration dataset; reported metrics demonstrate pipeline operation and do not represent real-world HR predictive validity.",
+    "Predicted class probabilities reflect relative model scores, not calibrated correctness guarantees.",
+    "Experience in years is not treated as an automatic proxy for higher performance.",
+    "Model predictions must assist human review and never drive automated employment decisions."
+  ],
+  "models": {
+    "Random Forest Classifier": {
+      "model_name": "Random Forest Classifier",
+      "model_version": "1.0.0",
+      "train_size": 960,
+      "test_size": 240,
+      "train_accuracy": 0.9427,
+      "accuracy": 0.8292,
+      "precision_macro": 0.8248,
+      "recall_macro": 0.8376,
+      "f1_macro": 0.8292,
+      "cv_mean": 0.8765,
+      "cv_std": 0.0299,
+      "confusion_matrix": [
+        [
+          54,
+          5,
+          0,
+          0
+        ],
+        [
+          10,
+          56,
+          6,
+          0
+        ],
+        [
+          0,
+          4,
+          53,
+          11
+        ],
+        [
+          0,
+          0,
+          5,
+          36
+        ]
+      ],
+      "categories": [
+        "Excellent",
+        "Good",
+        "Average",
+        "Needs Improvement"
+      ],
+      "classification_report": {
+        "Excellent": {
+          "precision": 0.84375,
+          "recall": 0.9152542372881356,
+          "f1-score": 0.8780487804878049,
+          "support": 59.0
+        },
+        "Good": {
+          "precision": 0.8615384615384616,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.8175182481751825,
+          "support": 72.0
+        },
+        "Average": {
+          "precision": 0.828125,
+          "recall": 0.7794117647058824,
+          "f1-score": 0.803030303030303,
+          "support": 68.0
+        },
+        "Needs Improvement": {
+          "precision": 0.7659574468085106,
+          "recall": 0.8780487804878049,
+          "f1-score": 0.8181818181818182,
+          "support": 41.0
+        },
+        "accuracy": 0.8291666666666667,
+        "macro avg": {
+          "precision": 0.8248427270867431,
+          "recall": 0.8376231400649001,
+          "f1-score": 0.8291947874687772,
+          "support": 240.0
+        },
+        "weighted avg": {
+          "precision": 0.8313698939579924,
+          "recall": 0.8291666666666667,
+          "f1-score": 0.8284071127871199,
+          "support": 240.0
+        }
+      },
+      "feature_importance": {
+        "attendance_pct": 0.2218,
+        "productivity_pct": 0.3828,
+        "experience_years": 0.0317,
+        "evaluation_score": 0.3636
+      },
+      "subgroup_bias": [
+        {
+          "subgroup": "Early Career (0-2 yrs)",
+          "sample_count": 31,
+          "accuracy": 0.8387,
+          "error_rate": 0.1613
+        },
+        {
+          "subgroup": "Mid Career (2-7 yrs)",
+          "sample_count": 124,
+          "accuracy": 0.8145,
+          "error_rate": 0.1855
+        },
+        {
+          "subgroup": "Experienced (7+ yrs)",
+          "sample_count": 85,
+          "accuracy": 0.8471,
+          "error_rate": 0.1529
+        }
+      ],
+      "dataset_source": "Synthetic Demonstration Dataset (data/employee_dataset.csv)",
+      "is_synthetic": true,
+      "evaluated_at": "2026-12-17 14:20:26",
+      "is_selected": false
+    },
+    "Decision Tree Classifier": {
+      "model_name": "Decision Tree Classifier",
+      "model_version": "1.0.0",
+      "train_size": 960,
+      "test_size": 240,
+      "train_accuracy": 0.9125,
+      "accuracy": 0.8208,
+      "precision_macro": 0.8191,
+      "recall_macro": 0.8269,
+      "f1_macro": 0.8222,
+      "cv_mean": 0.8492,
+      "cv_std": 0.0282,
+      "confusion_matrix": [
+        [
+          52,
+          7,
+          0,
+          0
+        ],
+        [
+          10,
+          55,
+          7,
+          0
+        ],
+        [
+          0,
+          4,
+          55,
+          9
+        ],
+        [
+          0,
+          0,
+          6,
+          35
+        ]
+      ],
+      "categories": [
+        "Excellent",
+        "Good",
+        "Average",
+        "Needs Improvement"
+      ],
+      "classification_report": {
+        "Excellent": {
+          "precision": 0.8387096774193549,
+          "recall": 0.8813559322033898,
+          "f1-score": 0.859504132231405,
+          "support": 59.0
+        },
+        "Good": {
+          "precision": 0.8333333333333334,
+          "recall": 0.7638888888888888,
+          "f1-score": 0.7971014492753623,
+          "support": 72.0
+        },
+        "Average": {
+          "precision": 0.8088235294117647,
+          "recall": 0.8088235294117647,
+          "f1-score": 0.8088235294117647,
+          "support": 68.0
+        },
+        "Needs Improvement": {
+          "precision": 0.7954545454545454,
+          "recall": 0.8536585365853658,
+          "f1-score": 0.8235294117647058,
+          "support": 41.0
+        },
+        "accuracy": 0.8208333333333333,
+        "macro avg": {
+          "precision": 0.8190802714047496,
+          "recall": 0.8269317217723522,
+          "f1-score": 0.8222396306708095,
+          "support": 240.0
+        },
+        "weighted avg": {
+          "precision": 0.8212396138807431,
+          "recall": 0.8208333333333333,
+          "f1-score": 0.8202781417992997,
+          "support": 240.0
+        }
+      },
+      "feature_importance": {
+        "attendance_pct": 0.1157,
+        "productivity_pct": 0.4191,
+        "experience_years": 0.0249,
+        "evaluation_score": 0.4403
+      },
+      "subgroup_bias": [
+        {
+          "subgroup": "Early Career (0-2 yrs)",
+          "sample_count": 31,
+          "accuracy": 0.8065,
+          "error_rate": 0.1935
+        },
+        {
+          "subgroup": "Mid Career (2-7 yrs)",
+          "sample_count": 124,
+          "accuracy": 0.8145,
+          "error_rate": 0.1855
+        },
+        {
+          "subgroup": "Experienced (7+ yrs)",
+          "sample_count": 85,
+          "accuracy": 0.8353,
+          "error_rate": 0.1647
+        }
+      ],
+      "dataset_source": "Synthetic Demonstration Dataset (data/employee_dataset.csv)",
+      "is_synthetic": true,
+      "evaluated_at": "2026-12-17 14:20:26",
+      "is_selected": false
+    },
+    "Logistic Regression": {
+      "model_name": "Logistic Regression",
+      "model_version": "1.0.0",
+      "train_size": 960,
+      "test_size": 240,
+      "train_accuracy": 0.8844,
+      "accuracy": 0.8292,
+      "precision_macro": 0.8263,
+      "recall_macro": 0.8425,
+      "f1_macro": 0.8313,
+      "cv_mean": 0.8847,
+      "cv_std": 0.0266,
+      "confusion_matrix": [
+        [
+          54,
+          5,
+          0,
+          0
+        ],
+        [
+          10,
+          56,
+          6,
+          0
+        ],
+        [
+          0,
+          6,
+          51,
+          11
+        ],
+        [
+          0,
+          0,
+          3,
+          38
+        ]
+      ],
+      "categories": [
+        "Excellent",
+        "Good",
+        "Average",
+        "Needs Improvement"
+      ],
+      "classification_report": {
+        "Excellent": {
+          "precision": 0.84375,
+          "recall": 0.9152542372881356,
+          "f1-score": 0.8780487804878049,
+          "support": 59.0
+        },
+        "Good": {
+          "precision": 0.835820895522388,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.8057553956834532,
+          "support": 72.0
+        },
+        "Average": {
+          "precision": 0.85,
+          "recall": 0.75,
+          "f1-score": 0.796875,
+          "support": 68.0
+        },
+        "Needs Improvement": {
+          "precision": 0.7755102040816326,
+          "recall": 0.926829268292683,
+          "f1-score": 0.8444444444444444,
+          "support": 41.0
+        },
+        "accuracy": 0.8291666666666667,
+        "macro avg": {
+          "precision": 0.8262702749010051,
+          "recall": 0.8424653208396491,
+          "f1-score": 0.8312809051539257,
+          "support": 240.0
+        },
+        "weighted avg": {
+          "precision": 0.8314844701873286,
+          "recall": 0.8291666666666667,
+          "f1-score": 0.8276207865008804,
+          "support": 240.0
+        }
+      },
+      "feature_importance": {
+        "attendance_pct": 0.2472,
+        "productivity_pct": 0.3621,
+        "experience_years": 0.0166,
+        "evaluation_score": 0.3742
+      },
+      "subgroup_bias": [
+        {
+          "subgroup": "Early Career (0-2 yrs)",
+          "sample_count": 31,
+          "accuracy": 0.8387,
+          "error_rate": 0.1613
+        },
+        {
+          "subgroup": "Mid Career (2-7 yrs)",
+          "sample_count": 124,
+          "accuracy": 0.8226,
+          "error_rate": 0.1774
+        },
+        {
+          "subgroup": "Experienced (7+ yrs)",
+          "sample_count": 85,
+          "accuracy": 0.8353,
+          "error_rate": 0.1647
+        }
+      ],
+      "dataset_source": "Synthetic Demonstration Dataset (data/employee_dataset.csv)",
+      "is_synthetic": true,
+      "evaluated_at": "2026-12-17 14:20:26",
+      "is_selected": true
+    }
+  }
+}

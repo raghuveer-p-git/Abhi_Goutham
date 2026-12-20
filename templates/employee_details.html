@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}{{ employee.name }} - Performance Analysis | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="rounded-circle bg-gradient-brand text-white fw-bold d-grid" style="width: 56px; height: 56px; place-items: center; font-size: 1.3rem;">
+          {{ employee.name[:1]|upper }}
+        </div>
+        <div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <h1 class="h4 fw-bold mb-0">{{ employee.name }}</h1>
+            <span class="badge bg-secondary-subtle text-secondary">{{ employee.employee_code }}</span>
+            {% if employee.latest_category %}
+              {% set slug = employee.latest_category|lower|replace(' ', '-') %}
+              <span class="badge-category badge-{{ slug }}">{{ employee.latest_category }}</span>
+            {% endif %}
+          </div>
+          <div class="text-muted small mt-1">{{ employee.job_role }} · {{ employee.department }} · {{ employee.experience_years }} years experience</div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('predictions.predictions_page', employee_id=employee.id) }}" class="btn btn-electric btn-sm">
+          <i class="bi bi-stars me-1"></i> New ML Prediction
+        </a>
+        <a href="{{ url_for('employees.edit_employee', emp_id=employee.id) }}" class="btn btn-outline-glass btn-sm">
+          <i class="bi bi-pencil-fill me-1"></i> Edit Metrics
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Metric Score Cards + Progress Bars -->
+<section class="dashboard-section reveal-section">
+  <div class="kpi-grid">
+    <div class="glass-card p-3">
+      <div class="kpi-label">Attendance Score</div>
+      <div class="kpi-value text-primary my-1">{{ employee.attendance_pct }}%</div>
+      <div class="small text-muted mb-2">{{ employee.days_present }} / {{ employee.working_days }} working days</div>
+      <div class="metric-progress"><div class="metric-progress-bar bg-primary" style="width: {{ employee.attendance_pct }}%;"></div></div>
+    </div>
+    <div class="glass-card p-3">
+      <div class="kpi-label">Productivity Score</div>
+      <div class="kpi-value text-success my-1">{{ employee.productivity_pct }}%</div>
+      <div class="small text-muted mb-2">{{ employee.completed_tasks }} / {{ employee.assigned_tasks }} assigned tasks</div>
+      <div class="metric-progress"><div class="metric-progress-bar bg-success" style="width: {{ employee.productivity_pct }}%;"></div></div>
+    </div>
+    <div class="glass-card p-3">
+      <div class="kpi-label">Evaluation Score</div>
+      <div class="kpi-value my-1" style="color: var(--purple-500);">{{ employee.evaluation_score }} / 100</div>
+      <div class="small text-muted mb-2">Manager review criteria</div>
+      <div class="metric-progress"><div class="metric-progress-bar" style="width: {{ employee.evaluation_score }}%; background: var(--purple-500);"></div></div>
+    </div>
+    <div class="glass-card p-3">
+      <div class="kpi-label">Work Experience</div>
+      <div class="kpi-value my-1">{{ employee.experience_years }} yrs</div>
+      <div class="small text-muted mb-2">Not treated as an automatic performance proxy</div>
+      <div class="metric-progress"><div class="metric-progress-bar bg-info" style="width: {{ [((employee.experience_years / 60.0) * 100), 100]|min }}%;"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Role-Matched Peer Comparison Chart & Manager Notes -->
+<section class="dashboard-section reveal-section">
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <div class="glass-card chart-card h-100">
+        <div class="section-header mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-0">Role-Matched Benchmark Comparison</h2>
+            <div class="small text-muted">Scope: <strong>{{ comparison_scope }}</strong> ({{ peers|length }} employees) — avoids misleading cross-role comparisons</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="employeePeerChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+        <div>
+          <h2 class="h6 fw-bold mb-2">Evaluation Summary &amp; Context</h2>
+          <p class="small text-muted">{{ employee.evaluator_notes or 'No manager evaluation notes recorded yet.' }}</p>
+          <hr />
+          <div class="small">
+            <div class="d-flex justify-content-between mb-1"><span>Peer Avg Attendance:</span><strong>{{ peer_avg.attendance_pct }}%</strong></div>
+            <div class="d-flex justify-content-between mb-1"><span>Peer Avg Productivity:</span><strong>{{ peer_avg.productivity_pct }}%</strong></div>
+            <div class="d-flex justify-content-between"><span>Peer Avg Evaluation:</span><strong>{{ peer_avg.evaluation_score }}</strong></div>
+          </div>
+        </div>
+        <div class="disclaimer-banner mt-3 mb-0">
+          <i class="bi bi-shield-check text-primary me-1"></i>
+          ML classifications assist human review and should never be used as the sole basis for employment decisions.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Previous Prediction Records -->
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <h2 class="h6 fw-bold mb-3">Previous Classification Records ({{ prediction_history|length }})</h2>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr class="small text-muted text-uppercase">
+            <th>Date &amp; Time</th>
+            <th>Inputs (Att / Prod / Exp / Eval)</th>
+            <th>Predicted Category</th>
+            <th>Max Class Prob.</th>
+            <th>Model</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pred in prediction_history %}
+          <tr>
+            <td class="small">{{ pred.created_at }}</td>
+            <td class="small">{{ pred.attendance_pct }}% / {{ pred.productivity_pct }}% / {{ pred.experience_years }}y / {{ pred.evaluation_score }}</td>
+            <td>
+              {% set slug = pred.predicted_category|lower|replace(' ', '-') %}
+              <span class="badge-category badge-{{ slug }}">{{ pred.predicted_category }}</span>
+            </td>
+            <td class="fw-semibold">{{ (pred.max_probability * 100)|round(1) }}%</td>
+            <td class="small text-muted">{{ pred.model_name }} (v{{ pred.model_version }})</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-4">No predictions generated for this employee yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const ctx = document.getElementById("employeePeerChart");
+    if (!ctx) return;
+    const c = window.EPCSCharts.getThemeColors();
+    new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ["Attendance (%)", "Productivity (%)", "Evaluation Score"],
+        datasets: [
+          {
+            label: {{ employee.name|tojson }},
+            data: [{{ employee.attendance_pct }}, {{ employee.productivity_pct }}, {{ employee.evaluation_score }}],
+            backgroundColor: c.good,
+            borderRadius: 8,
+          },
+          {
+            label: "Peer Average ({{ comparison_scope }})",
+            data: [{{ peer_avg.attendance_pct }}, {{ peer_avg.productivity_pct }}, {{ peer_avg.evaluation_score }}],
+            backgroundColor: "rgba(139, 92, 246, 0.72)",
+            borderRadius: 8,
+          },
+        ],
+      },
+      options: window.EPCSCharts.baseOptions({
+        scales: {
+          x: { ticks: { color: c.text }, grid: { display: false } },
+          y: { ticks: { color: c.text }, grid: { color: c.grid }, min: 0, max: 100 },
+        },
+      }),
+    });
+  })();
+</script>
+{% endblock %}

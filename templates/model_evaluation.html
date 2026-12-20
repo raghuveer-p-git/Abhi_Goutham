@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+{% block title %}Model Evaluation | {{ app_name }}{% endblock %}
+
+{% block content %}
+{% set selected_name = metrics.get('selected_model', 'Random Forest Classifier') %}
+{% set models_map = metrics.get('models', {}) %}
+{% set selected_metrics = models_map.get(selected_name, {}) %}
+
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+      <div>
+        <span class="badge bg-success-subtle text-success mb-2">Selected by {{ metrics.get('selection_criterion', 'Cross-Validation') }}</span>
+        <h1 class="h4 fw-bold mb-1">ML Model Evaluation &amp; Comparison</h1>
+        <p class="text-muted small mb-0">
+          Active Model: <strong>{{ selected_name }}</strong> (v{{ metrics.get('model_version', '1.0.0') }}) ·
+          Dataset: <strong>{{ metrics.get('dataset_metadata', {}).get('dataset_source', 'Synthetic Demonstration Dataset') }}</strong>
+        </p>
+      </div>
+      <form method="POST" action="{{ url_for('analytics.retrain_models') }}" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 align-items-center">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <input type="file" name="dataset_file" accept=".csv" class="form-control form-control-sm" style="max-width: 240px;" title="Optional: Upload labeled CSV dataset" />
+        <button type="submit" class="btn btn-electric btn-sm">
+          <i class="bi bi-arrow-repeat me-1"></i> Retrain Pipeline
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% if selected_metrics %}
+<!-- Evaluation KPIs for Selected Model -->
+<section class="dashboard-section reveal-section">
+  <div class="kpi-grid">
+    <div class="glass-card p-3">
+      <div class="kpi-label">Train / Test Split</div>
+      <div class="kpi-value my-1">{{ selected_metrics.train_size }} / {{ selected_metrics.test_size }}</div>
+      <div class="small text-muted">Stratified 80% / 20% split</div>
+    </div>
+    <div class="glass-card p-3">
+      <div class="kpi-label">Held-Out Test Accuracy</div>
+      <div class="kpi-value text-primary my-1">{{ (selected_metrics.accuracy * 100)|round(2) }}%</div>
+      <div class="small text-muted">CV Macro F1: {{ (selected_metrics.cv_mean * 100)|round(2) }}% &plusmn; {{ (selected_metrics.cv_std * 100)|round(2) }}%</div>
+    </div>
+    <div class="glass-card p-3">
+      <div class="kpi-label">Macro Precision / Recall</div>
+      <div class="kpi-value text-success my-1">{{ (selected_metrics.precision_macro * 100)|round(1) }}% / {{ (selected_metrics.recall_macro * 100)|round(1) }}%</div>
+      <div class="small text-muted">Equal weight across all 4 tiers</div>
+    </div>
+    <div class="glass-card p-3">
+      <div class="kpi-label">Macro F1-Score</div>
+      <div class="kpi-value my-1" style="color: var(--purple-500);">{{ (selected_metrics.f1_macro * 100)|round(2) }}%</div>
+      <div class="small text-muted">Evaluated {{ selected_metrics.evaluated_at }}</div>
+    </div>
+  </div>
+</section>
+
+<!-- Model Comparison & Feature Importance Charts -->
+<section class="dashboard-section reveal-section">
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <div class="glass-card chart-card h-100">
+        <h2 class="h6 fw-bold mb-2">Algorithm Benchmark (Test Accuracy, Precision, Recall, F1 &amp; CV F1)</h2>
+        <div class="chart-canvas-wrap"><canvas id="modelComparisonChart"></canvas></div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="glass-card chart-card h-100">
+        <h2 class="h6 fw-bold mb-2">Feature Importance ({{ selected_name }})</h2>
+        <div class="chart-canvas-wrap"><canvas id="featureImportanceChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Confusion Matrix & Classification Report -->
+<section class="dashboard-section reveal-section">
+  <div class="row g-3">
+    <div class="col-12 col-lg-5">
+      <div class="glass-card p-4 h-100">
+        <h2 class="h6 fw-bold mb-2">Confusion Matrix (Test Set)</h2>
+        <p class="small text-muted mb-3">Rows = True Category, Columns = Predicted Category</p>
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle small mb-0">
+            <thead>
+              <tr>
+                <th>True \ Pred</th>
+                {% for cat in selected_metrics.categories %}
+                  <th>{{ cat[:7] }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row_idx in range(selected_metrics.categories|length) %}
+              <tr>
+                <th class="text-start">{{ selected_metrics.categories[row_idx] }}</th>
+                {% for col_idx in range(selected_metrics.categories|length) %}
+                  {% set val = selected_metrics.confusion_matrix[row_idx][col_idx] %}
+                  <td class="{% if row_idx == col_idx %}table-primary fw-bold{% endif %}">{{ val }}</td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-7">
+      <div class="glass-card p-4 h-100">
+        <h2 class="h6 fw-bold mb-3">Per-Class Classification Report</h2>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle small mb-0">
+            <thead>
+              <tr class="text-muted text-uppercase">
+                <th>Category</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>Support</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for cat in selected_metrics.categories %}
+                {% set rep = selected_metrics.classification_report.get(cat, {}) %}
+                <tr>
+                  <td class="fw-bold">{{ cat }}</td>
+                  <td>{{ (rep.get('precision', 0) * 100)|round(1) }}%</td>
+                  <td>{{ (rep.get('recall', 0) * 100)|round(1) }}%</td>
+                  <td>{{ (rep.get('f1-score', 0) * 100)|round(1) }}%</td>
+                  <td>{{ rep.get('support', 0)|int }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Subgroup Error Analysis & Dataset Limitations -->
+<section class="dashboard-section reveal-section">
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <div class="glass-card p-4 h-100">
+        <h2 class="h6 fw-bold mb-2">Subgroup Error &amp; Fairness Check (Experience Bands)</h2>
+        <p class="small text-muted">Verifies the model does not exhibit severe accuracy disparities or experience bias.</p>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr class="small text-muted">
+                <th>Subgroup</th>
+                <th>Samples</th>
+                <th>Accuracy</th>
+                <th>Error Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for sg in selected_metrics.subgroup_bias %}
+              <tr>
+                <td class="fw-semibold">{{ sg.subgroup }}</td>
+                <td>{{ sg.sample_count }}</td>
+                <td>{{ (sg.accuracy * 100)|round(1) ~ '%' if sg.accuracy is not none else 'N/A' }}</td>
+                <td>{{ (sg.error_rate * 100)|round(1) ~ '%' if sg.error_rate is not none else 'N/A' }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="glass-card p-4 h-100">
+        <h2 class="h6 fw-bold mb-2">Dataset Transparency &amp; Limitations</h2>
+        <ul class="small text-muted ps-3 mb-2">
+          {% for note in metrics.get('limitations', []) %}
+            <li class="mb-2">{{ note }}</li>
+          {% endfor %}
+        </ul>
+        <div class="small text-muted">
+          Custom CSV upload schema required columns: <code>attendance_pct, productivity_pct, experience_years, evaluation_score, performance_category</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const metricsData = {{ metrics|tojson }};
+    if (!metricsData || !metricsData.models) return;
+    const c = window.EPCSCharts.getThemeColors();
+    const models = metricsData.models;
+    const names = Object.keys(models);
+
+    const compCtx = document.getElementById("modelComparisonChart");
+    if (compCtx) {
+      new Chart(compCtx, {
+        type: "bar",
+        data: {
+          labels: names,
+          datasets: [
+            { label: "CV Macro F1 (%)", data: names.map((n) => +(models[n].cv_mean * 100).toFixed(2)), backgroundColor: c.purple, borderRadius: 6 },
+            { label: "Test Accuracy (%)", data: names.map((n) => +(models[n].accuracy * 100).toFixed(2)), backgroundColor: c.good, borderRadius: 6 },
+            { label: "Test F1 (%)", data: names.map((n) => +(models[n].f1_macro * 100).toFixed(2)), backgroundColor: c.excellent, borderRadius: 6 },
+          ],
+        },
+        options: window.EPCSCharts.baseOptions({
+          scales: {
+            x: { ticks: { color: c.text }, grid: { display: false } },
+            y: { ticks: { color: c.text }, grid: { color: c.grid }, min: 0, max: 100 },
+          },
+        }),
+      });
+    }
+
+    const sel = models[metricsData.selected_model];
+    const featCtx = document.getElementById("featureImportanceChart");
+    if (featCtx && sel && sel.feature_importance) {
+      const labels = Object.keys(sel.feature_importance);
+      const vals = labels.map((k) => +(sel.feature_importance[k] * 100).toFixed(2));
+      new Chart(featCtx, {
+        type: "bar",
+        data: {
+          labels: ["Attendance %", "Productivity %", "Experience (Yrs)", "Evaluation Score"],
+          datasets: [{
+            label: "Relative Importance (%)",
+            data: vals,
+            backgroundColor: [c.good, c.excellent, c.average, c.purple],
+            borderRadius: 8,
+          }],
+        },
+        options: window.EPCSCharts.baseOptions({
+          indexAxis: "y",
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: c.text }, grid: { color: c.grid }, min: 0, max: 100 },
+            y: { ticks: { color: c.text }, grid: { display: false } },
+          },
+        }),
+      });
+    }
+  })();
+</script>
+{% endblock %}

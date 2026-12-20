@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Employee' if mode == 'edit' else 'Add Employee' }} | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+      <div>
+        <h1 class="h4 fw-bold mb-1">{{ 'Edit Employee Metrics' if mode == 'edit' else 'Register New Employee' }}</h1>
+        <p class="text-muted small mb-0">Attendance and Productivity percentages are computed automatically from raw work logs.</p>
+      </div>
+      <a href="{{ url_for('employees.list_employees') }}" class="btn btn-outline-glass btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back to Directory
+      </a>
+    </div>
+
+    <form id="employee-registration-form" method="POST" action="{{ url_for('employees.edit_employee', emp_id=employee.id) if mode == 'edit' else url_for('employees.add_employee') }}" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <div class="row g-3">
+        <!-- Identity & Role -->
+        <div class="col-12 col-md-4">
+          <label class="form-label fw-semibold small" for="employee_code">Employee ID *</label>
+          <input id="employee_code" name="employee_code" type="text" class="form-control" value="{{ form_data.get('employee_code', '') }}" placeholder="e.g. EMP-1015" required />
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label fw-semibold small" for="name">Employee Name *</label>
+          <input id="name" name="name" type="text" class="form-control" value="{{ form_data.get('name', '') }}" placeholder="Full Name" required />
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label fw-semibold small" for="department">Department *</label>
+          <select id="department" name="department" class="form-select" required>
+            <option value="">Select Department</option>
+            {% for dept in departments %}
+              <option value="{{ dept }}" {% if form_data.get('department') == dept %}selected{% endif %}>{{ dept }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label fw-semibold small" for="job_role">Job Role *</label>
+          <input id="job_role" name="job_role" type="text" class="form-control" value="{{ form_data.get('job_role', '') }}" placeholder="e.g. Software Engineer" required />
+        </div>
+        <div class="col-12 col-md-3">
+          <label class="form-label fw-semibold small" for="experience_years">Experience (Years, 0–60) *</label>
+          <input id="experience_years" name="experience_years" type="number" step="0.5" min="0" max="60" class="form-control" value="{{ form_data.get('experience_years', 2) }}" required />
+        </div>
+        <div class="col-12 col-md-3">
+          <label class="form-label fw-semibold small" for="evaluation_score">Evaluation Score (0–100) *</label>
+          <input id="evaluation_score" name="evaluation_score" type="number" step="0.5" min="0" max="100" class="form-control" value="{{ form_data.get('evaluation_score', 80) }}" required />
+        </div>
+
+        <!-- Attendance Calculator -->
+        <div class="col-12 col-lg-6">
+          <div class="p-3 rounded-3 border" style="background: var(--bg-subtle);">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-bold small"><i class="bi bi-calendar-check text-primary me-1"></i> Automatic Attendance Calculation</span>
+              <span id="live-attendance-badge" class="badge bg-primary">0%</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label small" for="working_days">Total Working Days *</label>
+                <input id="working_days" name="working_days" type="number" min="1" class="form-control form-control-sm" value="{{ form_data.get('working_days', 220) }}" required />
+              </div>
+              <div class="col-6">
+                <label class="form-label small" for="days_present">Days Present *</label>
+                <input id="days_present" name="days_present" type="number" min="0" class="form-control form-control-sm" value="{{ form_data.get('days_present', 200) }}" required />
+              </div>
+            </div>
+            <div class="form-text small">Formula: (Days Present / Total Working Days) &times; 100</div>
+          </div>
+        </div>
+
+        <!-- Productivity Calculator -->
+        <div class="col-12 col-lg-6">
+          <div class="p-3 rounded-3 border" style="background: var(--bg-subtle);">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-bold small"><i class="bi bi-lightning-charge text-success me-1"></i> Automatic Productivity Calculation</span>
+              <span id="live-productivity-badge" class="badge bg-success">0%</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label small" for="assigned_tasks">Assigned Tasks *</label>
+                <input id="assigned_tasks" name="assigned_tasks" type="number" min="1" class="form-control form-control-sm" value="{{ form_data.get('assigned_tasks', 50) }}" required />
+              </div>
+              <div class="col-6">
+                <label class="form-label small" for="completed_tasks">Completed Tasks *</label>
+                <input id="completed_tasks" name="completed_tasks" type="number" min="0" class="form-control form-control-sm" value="{{ form_data.get('completed_tasks', 42) }}" required />
+              </div>
+            </div>
+            <div class="form-check mt-2">
+              <input id="allow_extra_tasks" name="allow_extra_tasks" class="form-check-input" type="checkbox" {% if form_data.get('allow_extra_tasks') %}checked{% endif %} />
+              <label class="form-check-label small" for="allow_extra_tasks">Allow completed tasks to exceed assigned tasks (additional work)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label fw-semibold small" for="evaluator_notes">Manager Evaluation Criteria &amp; Notes</label>
+          <textarea id="evaluator_notes" name="evaluator_notes" rows="2" class="form-control" placeholder="Documented manager review notes...">{{ form_data.get('evaluator_notes', '') }}</textarea>
+        </div>
+
+        <div class="col-12">
+          <div class="form-check">
+            <input id="run_prediction" name="run_prediction" class="form-check-input" type="checkbox" checked />
+            <label class="form-check-label small fw-semibold" for="run_prediction">
+              Run Machine Learning classification immediately upon saving
+            </label>
+          </div>
+        </div>
+
+        <div class="col-12 pt-2 d-flex gap-2">
+          <button type="submit" class="btn btn-electric">
+            <i class="bi bi-check2-circle me-1"></i> {{ 'Update Employee' if mode == 'edit' else 'Save Employee Record' }}
+          </button>
+          <a href="{{ url_for('employees.list_employees') }}" class="btn btn-outline-glass">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const wDays = document.getElementById("working_days");
+    const dPres = document.getElementById("days_present");
+    const attBadge = document.getElementById("live-attendance-badge");
+
+    const aTasks = document.getElementById("assigned_tasks");
+    const cTasks = document.getElementById("completed_tasks");
+    const extraToggle = document.getElementById("allow_extra_tasks");
+    const prodBadge = document.getElementById("live-productivity-badge");
+
+    function updateCalculators() {
+      const w = parseFloat(wDays.value) || 0;
+      const p = parseFloat(dPres.value) || 0;
+      if (w > 0 && p >= 0 && p <= w) {
+        attBadge.textContent = ((p / w) * 100).toFixed(1) + "%";
+        attBadge.className = "badge bg-primary";
+      } else {
+        attBadge.textContent = "Invalid";
+        attBadge.className = "badge bg-danger";
+      }
+
+      const a = parseFloat(aTasks.value) || 0;
+      const c = parseFloat(cTasks.value) || 0;
+      const allowExtra = extraToggle.checked;
+      if (a > 0 && c >= 0 && (c <= a || allowExtra)) {
+        const pct = Math.min((c / a) * 100, 100);
+        prodBadge.textContent = pct.toFixed(1) + "%";
+        prodBadge.className = "badge bg-success";
+      } else {
+        prodBadge.textContent = "Invalid";
+        prodBadge.className = "badge bg-danger";
+      }
+    }
+
+    [wDays, dPres, aTasks, cTasks, extraToggle].forEach((el) => {
+      if (el) el.addEventListener("input", updateCalculators);
+      if (el) el.addEventListener("change", updateCalculators);
+    });
+    updateCalculators();
+  })();
+</script>
+{% endblock %}

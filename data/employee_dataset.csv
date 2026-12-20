@@ -1,0 +1,1201 @@
+attendance_pct,productivity_pct,experience_years,evaluation_score,performance_category,data_origin
+56.96,54.35,3.29,59.98,Needs Improvement,synthetic_demonstration
+66.7,72.66,1.38,70.68,Average,synthetic_demonstration
+99.85,92.89,8.39,89.9,Excellent,synthetic_demonstration
+80.21,81.7,13.94,70.46,Average,synthetic_demonstration
+90.1,88.11,5.43,96.46,Excellent,synthetic_demonstration
+56.12,45.92,8.37,55.19,Needs Improvement,synthetic_demonstration
+78.85,79.92,1.85,74.4,Good,synthetic_demonstration
+67.09,66.48,5.14,71.41,Average,synthetic_demonstration
+78.98,82.51,9.31,78.82,Good,synthetic_demonstration
+76.71,62.61,5.22,68.92,Average,synthetic_demonstration
+87.93,65.02,4.63,58.24,Average,synthetic_demonstration
+94.53,99.27,4.15,89.48,Excellent,synthetic_demonstration
+94.3,98.64,5.74,89.24,Excellent,synthetic_demonstration
+66.1,61.34,2.99,71.48,Average,synthetic_demonstration
+90.05,84.41,5.6,99.57,Excellent,synthetic_demonstration
+91.05,93.56,3.45,98.78,Excellent,synthetic_demonstration
+88.63,83.43,4.28,79.69,Good,synthetic_demonstration
+68.11,53.02,2.07,59.16,Needs Improvement,synthetic_demonstration
+68.73,58.73,7.81,69.04,Average,synthetic_demonstration
+80.25,74.92,7.53,81.35,Good,synthetic_demonstration
+87.99,85.02,7.74,79.99,Good,synthetic_demonstration
+76.13,72.1,5.98,79.55,Good,synthetic_demonstration
+76.78,72.86,4.91,64.58,Average,synthetic_demonstration
+88.7,76.08,4.3,75.45,Average,synthetic_demonstration
+86.23,86.17,5.24,93.91,Excellent,synthetic_demonstration
+88.99,97.62,2.92,90.01,Excellent,synthetic_demonstration
+91.07,77.78,5.5,68.15,Good,synthetic_demonstration
+79.97,81.52,5.97,82.5,Good,synthetic_demonstration
+88.73,72.6,4.79,87.27,Good,synthetic_demonstration
+79.24,80.05,8.41,64.26,Average,synthetic_demonstration
+79.08,77.53,4.06,86.78,Good,synthetic_demonstration
+63.48,79.03,6.48,64.44,Average,synthetic_demonstration
+68.92,84.55,1.69,65.13,Average,synthetic_demonstration
+69.63,65.49,5.9,69.19,Average,synthetic_demonstration
+81.91,76.07,2.27,77.62,Good,synthetic_demonstration
+82.18,72.94,9.92,79.03,Good,synthetic_demonstration
+84.82,81.78,5.34,75.24,Good,synthetic_demonstration
+88.26,92.05,8.38,94.53,Excellent,synthetic_demonstration
+89.11,82.54,3.86,71.63,Good,synthetic_demonstration
+76.05,67.04,11.92,74.64,Average,synthetic_demonstration
+61.57,72.14,7.64,71.67,Average,synthetic_demonstration
+92.47,95.73,3.96,93.51,Excellent,synthetic_demonstration
+54.54,60.59,10.73,62.95,Average,synthetic_demonstration
+86.59,85.33,9.16,76.13,Good,synthetic_demonstration
+54.2,49.02,4.33,54.23,Needs Improvement,synthetic_demonstration
+86.27,86.02,3.49,77.78,Good,synthetic_demonstration
+90.63,85.48,8.81,73.46,Good,synthetic_demonstration
+93.3,95.38,6.62,88.21,Excellent,synthetic_demonstration
+95.04,93.86,1.48,91.77,Excellent,synthetic_demonstration
+87.4,91.19,13.16,90.58,Excellent,synthetic_demonstration
+69.27,68.85,8.47,71.65,Average,synthetic_demonstration
+64.68,60.89,11.01,50.75,Average,synthetic_demonstration
+89.01,84.65,8.56,68.83,Good,synthetic_demonstration
+90.3,82.67,7.71,93.87,Excellent,synthetic_demonstration
+63.78,53.65,1.54,49.45,Needs Improvement,synthetic_demonstration
+85.06,80.17,4.62,83.14,Good,synthetic_demonstration
+58.34,52.46,4.03,52.32,Needs Improvement,synthetic_demonstration
+46.83,52.84,3.78,60.95,Needs Improvement,synthetic_demonstration
+52.44,52.98,3.12,56.4,Needs Improvement,synthetic_demonstration
+79.15,81.33,27.84,80.59,Good,synthetic_demonstration
+87.66,83.18,4.6,83.39,Good,synthetic_demonstration
+100.0,92.72,2.94,96.11,Excellent,synthetic_demonstration
+98.12,84.98,1.24,90.09,Good,synthetic_demonstration
+91.89,93.98,2.45,94.56,Excellent,synthetic_demonstration
+93.3,96.98,13.69,85.24,Excellent,synthetic_demonstration
+65.79,49.8,5.69,62.99,Needs Improvement,synthetic_demonstration
+96.84,95.81,3.8,90.22,Excellent,synthetic_demonstration
+80.0,77.9,12.77,91.11,Good,synthetic_demonstration
+81.69,88.65,3.4,79.01,Good,synthetic_demonstration
+97.18,80.32,3.07,85.71,Excellent,synthetic_demonstration
+77.57,76.92,1.72,79.04,Good,synthetic_demonstration
+89.43,89.28,2.26,91.71,Good,synthetic_demonstration
+77.61,44.24,3.92,40.03,Needs Improvement,synthetic_demonstration
+91.88,96.81,8.69,93.64,Excellent,synthetic_demonstration
+96.82,99.22,5.69,92.74,Excellent,synthetic_demonstration
+80.59,80.32,10.23,83.47,Good,synthetic_demonstration
+95.93,91.74,12.96,91.05,Excellent,synthetic_demonstration
+92.76,93.05,3.54,87.09,Excellent,synthetic_demonstration
+47.18,41.45,1.49,62.01,Needs Improvement,synthetic_demonstration
+78.64,61.37,6.18,68.65,Average,synthetic_demonstration
+58.51,55.32,6.67,64.05,Needs Improvement,synthetic_demonstration
+93.3,96.04,4.45,92.23,Excellent,synthetic_demonstration
+61.83,66.36,3.35,85.05,Average,synthetic_demonstration
+87.49,95.37,0.61,90.95,Excellent,synthetic_demonstration
+75.04,83.78,6.55,74.77,Good,synthetic_demonstration
+53.55,57.17,8.28,62.55,Average,synthetic_demonstration
+63.24,51.98,7.02,48.86,Needs Improvement,synthetic_demonstration
+88.25,94.79,13.44,91.05,Excellent,synthetic_demonstration
+63.64,63.72,4.3,61.25,Average,synthetic_demonstration
+74.3,75.14,8.34,71.58,Good,synthetic_demonstration
+85.71,88.27,10.46,88.46,Good,synthetic_demonstration
+83.7,84.29,6.72,92.5,Excellent,synthetic_demonstration
+95.19,86.71,7.69,96.6,Excellent,synthetic_demonstration
+90.63,85.99,3.04,84.48,Good,synthetic_demonstration
+60.1,59.73,10.45,53.29,Needs Improvement,synthetic_demonstration
+77.65,68.34,5.15,52.5,Average,synthetic_demonstration
+80.8,80.96,6.82,74.74,Good,synthetic_demonstration
+67.42,76.56,6.37,55.38,Average,synthetic_demonstration
+100.0,100.0,2.11,89.16,Excellent,synthetic_demonstration
+100.0,85.34,10.24,84.27,Excellent,synthetic_demonstration
+88.46,85.88,3.91,74.32,Good,synthetic_demonstration
+95.86,91.15,8.04,95.51,Excellent,synthetic_demonstration
+63.17,68.93,15.89,63.19,Average,synthetic_demonstration
+91.02,97.89,3.13,93.81,Excellent,synthetic_demonstration
+58.79,73.75,0.59,64.22,Average,synthetic_demonstration
+72.17,75.78,5.35,67.7,Average,synthetic_demonstration
+49.91,54.08,5.96,41.95,Needs Improvement,synthetic_demonstration
+55.72,59.06,5.63,61.11,Needs Improvement,synthetic_demonstration
+55.56,59.5,8.61,57.99,Average,synthetic_demonstration
+59.95,62.13,5.01,72.07,Average,synthetic_demonstration
+88.99,93.67,12.83,89.99,Excellent,synthetic_demonstration
+78.18,64.74,5.62,59.33,Average,synthetic_demonstration
+94.59,96.84,1.53,86.86,Excellent,synthetic_demonstration
+62.82,59.14,2.8,63.14,Average,synthetic_demonstration
+69.76,72.28,10.03,62.75,Average,synthetic_demonstration
+62.97,53.76,5.87,57.84,Needs Improvement,synthetic_demonstration
+100.0,90.86,7.2,91.59,Excellent,synthetic_demonstration
+91.75,93.5,12.11,93.88,Excellent,synthetic_demonstration
+72.71,75.63,4.87,74.49,Average,synthetic_demonstration
+92.28,90.71,5.14,93.3,Excellent,synthetic_demonstration
+95.54,70.7,5.93,74.67,Good,synthetic_demonstration
+60.25,59.45,5.53,43.63,Needs Improvement,synthetic_demonstration
+50.2,54.8,6.97,74.57,Needs Improvement,synthetic_demonstration
+64.97,56.18,2.33,45.39,Needs Improvement,synthetic_demonstration
+74.43,82.47,12.77,78.82,Good,synthetic_demonstration
+74.49,39.01,4.39,50.63,Needs Improvement,synthetic_demonstration
+86.21,83.37,9.42,74.59,Good,synthetic_demonstration
+91.12,85.78,1.46,85.87,Excellent,synthetic_demonstration
+72.49,68.0,10.71,69.0,Average,synthetic_demonstration
+84.82,68.02,8.09,63.48,Average,synthetic_demonstration
+100.0,92.85,4.8,82.49,Excellent,synthetic_demonstration
+48.56,61.56,8.24,60.75,Average,synthetic_demonstration
+90.13,82.59,3.93,76.52,Good,synthetic_demonstration
+99.43,94.04,9.82,89.29,Excellent,synthetic_demonstration
+58.74,64.58,8.09,48.59,Needs Improvement,synthetic_demonstration
+73.17,77.14,3.01,78.15,Good,synthetic_demonstration
+78.05,70.17,13.65,63.86,Average,synthetic_demonstration
+80.78,94.53,7.07,87.76,Excellent,synthetic_demonstration
+85.94,88.79,4.94,74.55,Good,synthetic_demonstration
+78.3,45.32,8.96,37.38,Needs Improvement,synthetic_demonstration
+70.74,53.38,2.22,48.35,Needs Improvement,synthetic_demonstration
+82.69,73.05,8.1,70.47,Average,synthetic_demonstration
+84.28,85.33,5.53,82.66,Good,synthetic_demonstration
+71.45,57.19,3.61,72.26,Average,synthetic_demonstration
+73.54,67.43,0.69,65.93,Average,synthetic_demonstration
+88.63,80.95,0.97,79.52,Good,synthetic_demonstration
+75.83,68.9,2.77,72.69,Average,synthetic_demonstration
+77.97,68.35,1.85,67.44,Average,synthetic_demonstration
+92.7,83.6,7.46,82.2,Excellent,synthetic_demonstration
+87.15,84.46,8.76,75.42,Good,synthetic_demonstration
+58.27,56.42,2.28,66.29,Needs Improvement,synthetic_demonstration
+88.55,82.37,4.38,77.6,Good,synthetic_demonstration
+70.92,68.87,2.29,67.38,Average,synthetic_demonstration
+92.5,94.09,3.36,91.98,Excellent,synthetic_demonstration
+59.39,61.29,5.72,59.35,Needs Improvement,synthetic_demonstration
+78.25,74.33,2.76,78.24,Good,synthetic_demonstration
+83.58,86.65,3.0,81.52,Good,synthetic_demonstration
+92.93,91.68,2.46,86.58,Excellent,synthetic_demonstration
+80.28,54.06,2.78,66.88,Average,synthetic_demonstration
+82.46,80.57,11.88,87.46,Good,synthetic_demonstration
+66.92,57.42,3.34,65.61,Average,synthetic_demonstration
+62.52,56.26,6.67,67.96,Average,synthetic_demonstration
+58.18,52.87,8.02,65.29,Needs Improvement,synthetic_demonstration
+90.75,85.48,13.44,92.25,Excellent,synthetic_demonstration
+92.87,86.5,5.94,87.25,Excellent,synthetic_demonstration
+72.63,72.32,13.29,64.48,Average,synthetic_demonstration
+88.05,95.42,4.97,80.56,Excellent,synthetic_demonstration
+69.86,56.73,9.19,70.56,Average,synthetic_demonstration
+66.69,63.65,6.78,59.29,Average,synthetic_demonstration
+92.17,94.87,2.25,100.0,Excellent,synthetic_demonstration
+77.55,79.2,3.68,80.51,Good,synthetic_demonstration
+70.2,54.49,2.25,46.58,Average,synthetic_demonstration
+80.18,84.32,3.63,79.91,Good,synthetic_demonstration
+86.09,93.09,7.38,93.15,Excellent,synthetic_demonstration
+93.26,85.27,0.62,91.18,Excellent,synthetic_demonstration
+83.92,86.34,1.41,76.39,Good,synthetic_demonstration
+93.47,92.03,3.59,91.27,Excellent,synthetic_demonstration
+41.2,46.71,5.34,53.1,Needs Improvement,synthetic_demonstration
+96.16,93.24,3.29,88.94,Excellent,synthetic_demonstration
+79.45,72.84,9.69,62.41,Average,synthetic_demonstration
+71.1,71.05,9.29,63.44,Average,synthetic_demonstration
+73.1,71.31,5.54,74.32,Good,synthetic_demonstration
+90.05,89.48,11.23,89.56,Excellent,synthetic_demonstration
+50.37,59.84,9.17,54.66,Needs Improvement,synthetic_demonstration
+95.33,89.66,3.18,87.96,Good,synthetic_demonstration
+42.2,44.85,11.62,49.33,Needs Improvement,synthetic_demonstration
+84.48,92.64,5.4,74.54,Good,synthetic_demonstration
+58.83,58.03,10.0,61.99,Average,synthetic_demonstration
+81.27,77.04,17.49,83.38,Good,synthetic_demonstration
+85.88,84.01,7.61,76.27,Good,synthetic_demonstration
+73.43,92.45,3.11,54.97,Average,synthetic_demonstration
+77.4,79.29,4.52,69.07,Average,synthetic_demonstration
+97.96,97.3,4.1,86.35,Excellent,synthetic_demonstration
+71.35,76.84,5.42,65.26,Average,synthetic_demonstration
+83.31,76.0,7.32,83.52,Good,synthetic_demonstration
+93.98,83.04,2.34,95.62,Excellent,synthetic_demonstration
+98.36,91.34,4.04,89.54,Excellent,synthetic_demonstration
+66.22,62.94,2.44,41.87,Needs Improvement,synthetic_demonstration
+56.06,52.24,7.15,52.4,Needs Improvement,synthetic_demonstration
+95.74,85.45,5.58,82.19,Excellent,synthetic_demonstration
+72.05,65.23,4.04,77.83,Average,synthetic_demonstration
+70.3,30.94,1.54,60.64,Needs Improvement,synthetic_demonstration
+62.73,65.98,2.25,76.53,Average,synthetic_demonstration
+64.46,75.29,16.31,50.83,Average,synthetic_demonstration
+65.11,71.84,11.54,65.89,Average,synthetic_demonstration
+92.99,87.63,3.46,88.83,Excellent,synthetic_demonstration
+73.68,68.57,7.49,60.77,Average,synthetic_demonstration
+80.08,61.18,6.23,59.28,Average,synthetic_demonstration
+73.34,64.23,6.57,62.93,Average,synthetic_demonstration
+59.14,56.47,7.85,54.93,Needs Improvement,synthetic_demonstration
+65.27,48.27,10.03,45.84,Needs Improvement,synthetic_demonstration
+71.93,73.67,3.42,68.68,Good,synthetic_demonstration
+84.7,75.95,11.71,90.41,Good,synthetic_demonstration
+64.27,67.77,2.54,72.94,Average,synthetic_demonstration
+62.59,41.75,5.79,48.54,Needs Improvement,synthetic_demonstration
+98.56,95.33,4.91,94.74,Excellent,synthetic_demonstration
+73.41,64.55,2.49,62.18,Average,synthetic_demonstration
+100.0,87.46,1.48,94.83,Excellent,synthetic_demonstration
+65.41,65.51,8.9,77.33,Average,synthetic_demonstration
+84.82,79.87,4.99,78.51,Good,synthetic_demonstration
+56.71,41.28,1.94,64.09,Needs Improvement,synthetic_demonstration
+56.17,60.68,7.92,44.34,Needs Improvement,synthetic_demonstration
+61.37,51.5,0.78,65.44,Needs Improvement,synthetic_demonstration
+52.11,50.18,1.0,69.5,Needs Improvement,synthetic_demonstration
+92.93,86.24,1.95,89.6,Excellent,synthetic_demonstration
+86.13,82.93,6.2,75.51,Good,synthetic_demonstration
+61.96,75.59,1.28,71.03,Average,synthetic_demonstration
+92.28,86.37,12.93,88.65,Excellent,synthetic_demonstration
+91.34,87.76,6.81,98.03,Excellent,synthetic_demonstration
+81.74,74.91,5.77,73.58,Good,synthetic_demonstration
+89.83,96.87,23.17,74.66,Good,synthetic_demonstration
+89.83,93.77,3.96,85.96,Excellent,synthetic_demonstration
+56.77,52.7,11.75,66.62,Needs Improvement,synthetic_demonstration
+76.26,56.98,4.18,75.38,Average,synthetic_demonstration
+65.08,57.37,4.09,47.85,Needs Improvement,synthetic_demonstration
+80.69,76.88,0.81,76.14,Good,synthetic_demonstration
+65.54,56.35,2.0,73.93,Average,synthetic_demonstration
+78.26,85.42,10.41,69.56,Average,synthetic_demonstration
+56.82,68.91,2.6,55.9,Average,synthetic_demonstration
+74.36,72.5,10.64,64.83,Average,synthetic_demonstration
+81.77,81.48,7.76,80.39,Good,synthetic_demonstration
+83.25,78.43,6.36,83.05,Good,synthetic_demonstration
+92.08,91.08,1.53,100.0,Excellent,synthetic_demonstration
+75.93,64.89,2.66,71.53,Average,synthetic_demonstration
+100.0,89.06,6.99,83.71,Excellent,synthetic_demonstration
+91.37,81.8,4.48,87.08,Excellent,synthetic_demonstration
+67.17,64.76,4.37,66.33,Average,synthetic_demonstration
+65.72,57.21,6.7,44.31,Needs Improvement,synthetic_demonstration
+96.64,87.24,5.21,89.46,Excellent,synthetic_demonstration
+89.55,93.48,1.53,96.34,Excellent,synthetic_demonstration
+78.11,74.13,3.88,72.07,Good,synthetic_demonstration
+86.47,82.1,8.04,79.37,Good,synthetic_demonstration
+81.61,80.35,4.83,81.8,Good,synthetic_demonstration
+100.0,93.93,9.23,80.89,Excellent,synthetic_demonstration
+63.61,64.52,16.5,60.08,Needs Improvement,synthetic_demonstration
+73.36,61.86,6.83,51.39,Average,synthetic_demonstration
+94.41,98.32,7.69,82.62,Excellent,synthetic_demonstration
+84.62,82.06,16.98,81.16,Good,synthetic_demonstration
+94.7,91.28,10.79,84.96,Excellent,synthetic_demonstration
+57.57,55.6,11.49,79.82,Average,synthetic_demonstration
+87.16,87.1,3.47,75.48,Good,synthetic_demonstration
+79.03,76.81,3.44,72.78,Average,synthetic_demonstration
+63.41,47.91,1.95,49.23,Needs Improvement,synthetic_demonstration
+81.98,60.68,2.33,64.66,Average,synthetic_demonstration
+69.53,74.84,2.16,66.54,Average,synthetic_demonstration
+66.1,69.87,4.09,66.53,Average,synthetic_demonstration
+86.5,80.06,11.35,78.09,Good,synthetic_demonstration
+90.62,85.76,4.04,71.83,Good,synthetic_demonstration
+57.93,64.29,1.16,63.52,Average,synthetic_demonstration
+77.63,82.7,4.78,79.6,Good,synthetic_demonstration
+93.49,85.24,2.2,75.26,Good,synthetic_demonstration
+67.91,64.64,1.64,54.68,Average,synthetic_demonstration
+64.4,69.67,10.33,68.82,Average,synthetic_demonstration
+79.63,69.24,10.83,78.1,Good,synthetic_demonstration
+93.53,99.25,1.54,83.33,Excellent,synthetic_demonstration
+96.93,94.74,1.46,93.36,Excellent,synthetic_demonstration
+100.0,98.8,14.17,98.25,Excellent,synthetic_demonstration
+86.09,93.11,2.45,98.89,Excellent,synthetic_demonstration
+78.61,81.5,12.69,71.08,Good,synthetic_demonstration
+95.41,89.6,1.18,94.5,Excellent,synthetic_demonstration
+59.3,69.74,11.23,54.5,Average,synthetic_demonstration
+76.61,66.68,5.03,72.33,Average,synthetic_demonstration
+98.23,90.52,4.41,88.18,Excellent,synthetic_demonstration
+86.03,67.53,4.05,62.37,Average,synthetic_demonstration
+70.99,61.42,9.8,68.14,Average,synthetic_demonstration
+42.32,49.83,3.66,38.32,Needs Improvement,synthetic_demonstration
+63.72,64.77,17.14,65.9,Average,synthetic_demonstration
+74.59,65.55,1.24,72.83,Good,synthetic_demonstration
+64.4,73.59,18.55,61.45,Average,synthetic_demonstration
+56.2,50.82,3.83,55.27,Needs Improvement,synthetic_demonstration
+86.35,81.54,20.74,79.4,Good,synthetic_demonstration
+75.16,67.99,4.2,75.58,Good,synthetic_demonstration
+82.91,84.71,4.89,79.75,Good,synthetic_demonstration
+60.23,54.4,4.16,59.29,Needs Improvement,synthetic_demonstration
+92.3,91.19,7.48,96.01,Excellent,synthetic_demonstration
+82.79,67.59,9.49,64.5,Average,synthetic_demonstration
+86.39,79.61,7.83,81.13,Good,synthetic_demonstration
+64.88,57.67,7.2,56.36,Needs Improvement,synthetic_demonstration
+75.19,76.34,1.01,71.02,Average,synthetic_demonstration
+44.1,41.41,6.71,65.04,Needs Improvement,synthetic_demonstration
+66.53,72.35,7.04,64.96,Average,synthetic_demonstration
+57.96,65.01,3.41,56.75,Average,synthetic_demonstration
+100.0,92.59,3.52,90.47,Excellent,synthetic_demonstration
+61.99,57.79,9.72,44.99,Needs Improvement,synthetic_demonstration
+74.89,67.68,2.64,74.19,Average,synthetic_demonstration
+77.66,73.27,9.39,63.69,Average,synthetic_demonstration
+68.05,65.18,13.72,61.84,Average,synthetic_demonstration
+92.43,88.65,3.46,83.73,Good,synthetic_demonstration
+91.92,88.3,9.98,93.17,Excellent,synthetic_demonstration
+75.5,68.02,6.27,59.96,Average,synthetic_demonstration
+88.03,90.66,9.87,88.4,Excellent,synthetic_demonstration
+94.3,99.85,4.62,84.59,Good,synthetic_demonstration
+87.39,66.81,3.1,79.52,Good,synthetic_demonstration
+54.83,56.97,12.5,54.37,Needs Improvement,synthetic_demonstration
+95.48,84.01,5.06,84.09,Excellent,synthetic_demonstration
+76.94,73.83,4.12,70.59,Average,synthetic_demonstration
+76.9,69.51,5.92,67.84,Average,synthetic_demonstration
+53.23,66.25,10.49,34.14,Needs Improvement,synthetic_demonstration
+72.84,67.93,6.31,70.69,Average,synthetic_demonstration
+55.61,54.35,6.68,56.76,Needs Improvement,synthetic_demonstration
+74.46,65.29,2.15,72.75,Average,synthetic_demonstration
+52.1,58.73,1.9,51.51,Needs Improvement,synthetic_demonstration
+82.46,97.22,6.64,78.19,Excellent,synthetic_demonstration
+80.61,68.95,3.71,81.66,Good,synthetic_demonstration
+46.51,46.37,5.17,61.07,Needs Improvement,synthetic_demonstration
+77.93,68.58,2.6,82.01,Good,synthetic_demonstration
+69.08,69.02,6.47,76.29,Average,synthetic_demonstration
+100.0,87.95,3.86,91.28,Good,synthetic_demonstration
+57.62,65.63,8.83,46.33,Needs Improvement,synthetic_demonstration
+93.27,97.17,5.93,97.42,Excellent,synthetic_demonstration
+91.55,77.23,9.55,80.68,Good,synthetic_demonstration
+97.38,95.89,3.19,96.74,Excellent,synthetic_demonstration
+94.58,90.49,7.65,94.43,Excellent,synthetic_demonstration
+73.41,85.05,1.66,69.76,Good,synthetic_demonstration
+63.69,56.21,4.33,51.35,Needs Improvement,synthetic_demonstration
+85.9,68.92,3.99,81.97,Good,synthetic_demonstration
+92.49,73.82,4.54,78.94,Good,synthetic_demonstration
+98.51,93.55,6.33,92.4,Excellent,synthetic_demonstration
+52.06,54.12,7.77,53.16,Needs Improvement,synthetic_demonstration
+95.64,91.7,2.95,97.13,Excellent,synthetic_demonstration
+61.95,44.78,6.34,58.82,Needs Improvement,synthetic_demonstration
+89.8,77.32,9.95,77.46,Good,synthetic_demonstration
+68.96,69.54,5.13,71.46,Good,synthetic_demonstration
+84.07,70.4,8.21,77.33,Good,synthetic_demonstration
+65.25,79.62,7.39,73.17,Average,synthetic_demonstration
+83.51,82.76,3.34,87.3,Good,synthetic_demonstration
+82.45,70.4,1.65,72.37,Good,synthetic_demonstration
+77.41,86.46,1.34,87.96,Good,synthetic_demonstration
+54.94,44.36,4.69,53.37,Needs Improvement,synthetic_demonstration
+85.81,84.41,5.39,81.97,Good,synthetic_demonstration
+95.96,88.61,10.03,92.51,Excellent,synthetic_demonstration
+94.69,93.12,5.14,88.49,Excellent,synthetic_demonstration
+92.42,95.29,1.02,88.6,Excellent,synthetic_demonstration
+73.79,78.18,3.08,94.32,Good,synthetic_demonstration
+89.5,83.7,0.6,77.99,Good,synthetic_demonstration
+95.01,94.66,4.82,83.21,Excellent,synthetic_demonstration
+93.57,79.12,11.04,76.83,Good,synthetic_demonstration
+89.72,91.47,5.53,86.9,Excellent,synthetic_demonstration
+76.62,70.19,6.5,57.97,Average,synthetic_demonstration
+91.13,93.05,1.78,92.44,Excellent,synthetic_demonstration
+82.29,73.46,2.78,74.58,Good,synthetic_demonstration
+91.82,91.61,8.61,88.73,Excellent,synthetic_demonstration
+89.39,92.41,3.41,90.57,Excellent,synthetic_demonstration
+50.4,62.38,4.35,41.34,Needs Improvement,synthetic_demonstration
+57.25,75.58,3.27,40.22,Needs Improvement,synthetic_demonstration
+61.52,69.66,7.5,52.47,Average,synthetic_demonstration
+89.86,95.86,3.43,87.79,Excellent,synthetic_demonstration
+53.04,58.6,2.35,51.79,Needs Improvement,synthetic_demonstration
+65.73,74.64,2.53,66.64,Average,synthetic_demonstration
+75.48,65.82,19.35,75.79,Average,synthetic_demonstration
+90.31,88.16,3.27,77.8,Good,synthetic_demonstration
+61.26,68.43,1.88,43.39,Needs Improvement,synthetic_demonstration
+51.96,55.71,2.24,65.3,Average,synthetic_demonstration
+94.47,76.51,7.22,76.15,Good,synthetic_demonstration
+83.12,75.95,13.39,83.8,Good,synthetic_demonstration
+92.11,90.71,5.96,80.8,Excellent,synthetic_demonstration
+71.4,53.85,10.99,45.97,Needs Improvement,synthetic_demonstration
+88.18,77.61,9.32,78.67,Good,synthetic_demonstration
+60.79,51.65,17.82,49.85,Needs Improvement,synthetic_demonstration
+88.71,83.06,8.12,86.24,Good,synthetic_demonstration
+81.47,64.74,2.79,67.93,Average,synthetic_demonstration
+62.54,49.61,6.91,58.43,Needs Improvement,synthetic_demonstration
+90.48,86.59,3.2,78.82,Good,synthetic_demonstration
+91.81,82.96,5.81,69.13,Good,synthetic_demonstration
+83.02,63.73,4.65,66.12,Average,synthetic_demonstration
+61.89,48.04,10.01,31.11,Needs Improvement,synthetic_demonstration
+86.43,91.31,6.64,83.39,Good,synthetic_demonstration
+71.56,73.87,8.67,75.64,Good,synthetic_demonstration
+92.1,89.88,1.5,95.28,Excellent,synthetic_demonstration
+76.05,69.39,3.51,84.77,Good,synthetic_demonstration
+78.1,65.09,5.31,74.88,Average,synthetic_demonstration
+88.61,79.13,3.95,73.07,Good,synthetic_demonstration
+55.29,59.62,18.26,52.58,Needs Improvement,synthetic_demonstration
+96.16,81.16,1.56,92.02,Excellent,synthetic_demonstration
+89.03,83.53,8.68,77.02,Good,synthetic_demonstration
+60.25,59.62,3.27,62.23,Needs Improvement,synthetic_demonstration
+82.96,77.94,16.59,83.64,Good,synthetic_demonstration
+82.78,76.07,0.58,82.98,Good,synthetic_demonstration
+82.78,64.1,2.38,71.69,Average,synthetic_demonstration
+89.05,82.47,8.27,86.64,Good,synthetic_demonstration
+86.09,85.84,5.24,80.45,Good,synthetic_demonstration
+62.31,59.47,4.08,49.01,Needs Improvement,synthetic_demonstration
+92.15,92.41,8.19,99.09,Excellent,synthetic_demonstration
+62.56,54.27,1.79,53.89,Needs Improvement,synthetic_demonstration
+85.52,77.57,5.7,82.24,Good,synthetic_demonstration
+95.95,85.33,4.38,90.94,Excellent,synthetic_demonstration
+76.06,79.95,9.92,78.46,Good,synthetic_demonstration
+91.62,88.46,4.62,89.49,Excellent,synthetic_demonstration
+75.83,70.03,6.4,88.65,Good,synthetic_demonstration
+63.89,70.75,0.08,69.2,Average,synthetic_demonstration
+81.07,83.55,7.98,84.59,Good,synthetic_demonstration
+85.48,88.41,2.03,71.15,Good,synthetic_demonstration
+78.34,71.67,0.91,69.25,Average,synthetic_demonstration
+92.8,93.5,9.6,84.51,Excellent,synthetic_demonstration
+80.57,87.34,2.61,81.7,Good,synthetic_demonstration
+74.1,78.51,5.4,70.9,Good,synthetic_demonstration
+82.88,80.0,5.01,84.23,Good,synthetic_demonstration
+74.52,75.04,3.24,62.77,Average,synthetic_demonstration
+77.04,90.63,2.2,74.45,Good,synthetic_demonstration
+84.51,80.82,1.56,82.42,Good,synthetic_demonstration
+98.98,94.61,7.84,95.02,Excellent,synthetic_demonstration
+97.77,87.19,5.82,94.63,Excellent,synthetic_demonstration
+68.02,71.26,4.37,55.41,Average,synthetic_demonstration
+76.89,76.29,3.3,65.48,Average,synthetic_demonstration
+86.07,71.22,4.08,72.96,Good,synthetic_demonstration
+96.06,92.49,3.67,94.68,Excellent,synthetic_demonstration
+61.74,66.69,11.3,60.39,Average,synthetic_demonstration
+70.82,77.83,0.91,70.4,Average,synthetic_demonstration
+76.73,68.96,8.7,61.61,Average,synthetic_demonstration
+95.94,89.67,5.22,80.14,Good,synthetic_demonstration
+89.22,85.58,1.89,74.18,Good,synthetic_demonstration
+89.94,89.94,5.56,82.97,Good,synthetic_demonstration
+100.0,95.18,4.08,87.82,Excellent,synthetic_demonstration
+88.65,82.34,5.94,75.9,Good,synthetic_demonstration
+89.99,83.83,1.26,68.45,Good,synthetic_demonstration
+81.19,85.31,9.88,80.49,Good,synthetic_demonstration
+76.76,84.17,3.65,84.07,Good,synthetic_demonstration
+91.88,100.0,14.85,92.3,Excellent,synthetic_demonstration
+51.76,65.19,9.13,70.91,Average,synthetic_demonstration
+89.51,93.03,7.36,86.66,Excellent,synthetic_demonstration
+74.59,74.97,3.92,75.51,Good,synthetic_demonstration
+61.06,51.34,0.75,68.4,Needs Improvement,synthetic_demonstration
+64.9,55.94,12.89,63.21,Average,synthetic_demonstration
+80.01,64.64,5.16,71.91,Average,synthetic_demonstration
+70.37,50.11,4.32,61.64,Average,synthetic_demonstration
+73.58,70.08,6.76,64.52,Average,synthetic_demonstration
+70.58,65.82,8.84,73.85,Good,synthetic_demonstration
+80.03,69.39,16.23,68.11,Good,synthetic_demonstration
+66.03,61.85,2.39,67.78,Average,synthetic_demonstration
+97.57,98.67,3.54,83.32,Excellent,synthetic_demonstration
+80.39,67.71,4.6,68.46,Average,synthetic_demonstration
+72.52,73.72,5.27,62.32,Average,synthetic_demonstration
+84.81,84.77,6.28,88.61,Excellent,synthetic_demonstration
+66.27,71.8,4.72,55.53,Needs Improvement,synthetic_demonstration
+65.06,54.7,3.57,56.16,Needs Improvement,synthetic_demonstration
+74.14,84.73,1.97,88.67,Good,synthetic_demonstration
+92.9,91.61,11.69,92.25,Excellent,synthetic_demonstration
+51.49,51.23,0.22,56.24,Needs Improvement,synthetic_demonstration
+61.74,76.23,3.09,58.93,Average,synthetic_demonstration
+89.23,82.24,3.65,78.46,Good,synthetic_demonstration
+79.53,87.77,1.87,83.65,Good,synthetic_demonstration
+95.09,88.01,19.98,97.47,Excellent,synthetic_demonstration
+87.49,82.08,6.48,67.94,Good,synthetic_demonstration
+91.06,94.87,1.18,86.98,Excellent,synthetic_demonstration
+80.23,65.8,5.98,76.52,Average,synthetic_demonstration
+88.0,88.28,2.59,91.87,Excellent,synthetic_demonstration
+79.92,59.97,4.09,69.76,Average,synthetic_demonstration
+85.94,84.69,2.08,86.1,Good,synthetic_demonstration
+66.17,60.22,9.58,61.09,Average,synthetic_demonstration
+63.15,65.5,13.27,53.23,Needs Improvement,synthetic_demonstration
+67.86,70.51,5.06,72.09,Average,synthetic_demonstration
+67.54,57.22,11.65,54.23,Needs Improvement,synthetic_demonstration
+65.53,61.31,0.97,51.12,Average,synthetic_demonstration
+88.73,94.98,3.56,95.36,Excellent,synthetic_demonstration
+71.14,68.57,3.62,58.89,Average,synthetic_demonstration
+89.25,78.16,5.0,86.52,Good,synthetic_demonstration
+88.9,97.98,2.82,92.23,Excellent,synthetic_demonstration
+86.41,95.16,3.26,87.28,Good,synthetic_demonstration
+87.02,75.48,11.06,79.89,Good,synthetic_demonstration
+90.34,87.44,4.31,82.28,Good,synthetic_demonstration
+70.81,70.48,4.6,80.61,Good,synthetic_demonstration
+82.43,85.68,6.89,78.68,Good,synthetic_demonstration
+78.39,83.36,3.65,84.62,Good,synthetic_demonstration
+86.18,87.69,4.05,82.14,Good,synthetic_demonstration
+87.81,88.0,12.63,94.0,Excellent,synthetic_demonstration
+84.77,78.66,8.95,96.79,Excellent,synthetic_demonstration
+87.13,86.35,9.86,78.78,Good,synthetic_demonstration
+83.3,63.16,10.85,81.4,Average,synthetic_demonstration
+85.52,77.12,3.84,87.7,Good,synthetic_demonstration
+79.15,83.84,5.52,75.01,Good,synthetic_demonstration
+73.59,63.5,11.27,59.76,Average,synthetic_demonstration
+94.71,82.98,5.82,92.89,Good,synthetic_demonstration
+88.62,84.79,4.51,89.04,Good,synthetic_demonstration
+87.74,78.2,2.92,77.18,Good,synthetic_demonstration
+92.37,84.79,2.1,96.63,Excellent,synthetic_demonstration
+86.31,85.35,5.28,81.11,Excellent,synthetic_demonstration
+45.11,44.13,3.95,54.73,Needs Improvement,synthetic_demonstration
+87.14,75.77,6.46,71.72,Good,synthetic_demonstration
+52.83,52.03,5.7,48.14,Needs Improvement,synthetic_demonstration
+68.21,65.27,16.94,46.32,Average,synthetic_demonstration
+79.85,66.32,8.15,54.34,Average,synthetic_demonstration
+75.08,78.59,4.51,77.32,Good,synthetic_demonstration
+87.09,84.64,10.07,72.14,Good,synthetic_demonstration
+51.56,55.52,4.81,51.95,Needs Improvement,synthetic_demonstration
+64.07,42.81,3.68,59.38,Needs Improvement,synthetic_demonstration
+77.32,77.91,1.53,69.46,Average,synthetic_demonstration
+96.89,83.76,9.17,95.48,Excellent,synthetic_demonstration
+94.33,87.0,4.96,81.01,Excellent,synthetic_demonstration
+80.58,80.99,10.12,80.8,Good,synthetic_demonstration
+88.14,87.26,2.85,93.44,Good,synthetic_demonstration
+83.57,86.25,1.73,67.2,Good,synthetic_demonstration
+77.69,71.52,6.86,71.56,Average,synthetic_demonstration
+68.96,91.78,15.83,84.43,Good,synthetic_demonstration
+45.22,44.94,2.19,50.52,Needs Improvement,synthetic_demonstration
+67.9,67.57,3.22,49.58,Average,synthetic_demonstration
+79.91,65.64,2.96,49.91,Average,synthetic_demonstration
+89.8,94.35,4.25,95.72,Excellent,synthetic_demonstration
+79.53,76.67,7.7,79.14,Good,synthetic_demonstration
+81.75,67.94,8.84,76.86,Good,synthetic_demonstration
+94.73,96.5,0.54,86.94,Excellent,synthetic_demonstration
+86.15,86.8,0.96,95.26,Good,synthetic_demonstration
+49.25,66.52,4.71,62.91,Average,synthetic_demonstration
+89.22,81.23,13.13,99.27,Excellent,synthetic_demonstration
+89.12,91.14,4.82,81.48,Good,synthetic_demonstration
+92.13,85.35,8.65,95.19,Excellent,synthetic_demonstration
+65.3,77.68,4.14,55.16,Average,synthetic_demonstration
+82.49,71.76,13.87,81.2,Good,synthetic_demonstration
+100.0,91.69,5.24,89.42,Excellent,synthetic_demonstration
+72.4,73.56,3.5,64.11,Average,synthetic_demonstration
+92.34,93.73,8.36,89.37,Excellent,synthetic_demonstration
+63.03,52.73,20.32,50.5,Needs Improvement,synthetic_demonstration
+90.16,99.8,12.37,93.42,Excellent,synthetic_demonstration
+83.42,87.97,10.42,87.89,Excellent,synthetic_demonstration
+69.09,69.81,7.0,69.38,Average,synthetic_demonstration
+82.53,80.82,5.79,76.99,Good,synthetic_demonstration
+67.4,57.2,9.48,47.29,Needs Improvement,synthetic_demonstration
+89.38,79.49,7.73,82.58,Good,synthetic_demonstration
+63.15,37.81,4.77,52.86,Needs Improvement,synthetic_demonstration
+90.34,90.46,10.11,91.45,Excellent,synthetic_demonstration
+78.05,86.55,8.81,70.83,Good,synthetic_demonstration
+54.46,57.63,7.19,64.7,Needs Improvement,synthetic_demonstration
+85.56,90.26,1.56,81.6,Good,synthetic_demonstration
+94.72,86.86,5.08,92.79,Excellent,synthetic_demonstration
+57.89,68.76,0.72,52.42,Average,synthetic_demonstration
+58.62,49.27,7.99,69.11,Average,synthetic_demonstration
+85.73,72.87,1.98,79.65,Good,synthetic_demonstration
+55.11,57.63,3.91,62.84,Average,synthetic_demonstration
+92.58,97.85,9.99,93.02,Excellent,synthetic_demonstration
+78.65,73.57,6.65,85.48,Good,synthetic_demonstration
+71.74,64.55,3.55,71.64,Average,synthetic_demonstration
+83.85,97.47,2.19,77.58,Good,synthetic_demonstration
+93.13,83.76,15.21,85.48,Good,synthetic_demonstration
+68.41,69.27,7.03,68.66,Average,synthetic_demonstration
+65.01,69.05,6.26,71.17,Average,synthetic_demonstration
+93.4,86.4,4.47,82.28,Excellent,synthetic_demonstration
+78.31,57.07,8.44,76.06,Average,synthetic_demonstration
+74.56,79.23,4.57,69.66,Good,synthetic_demonstration
+57.19,63.38,3.91,66.89,Average,synthetic_demonstration
+51.32,57.33,15.27,53.49,Needs Improvement,synthetic_demonstration
+85.63,79.3,7.61,86.27,Good,synthetic_demonstration
+71.86,74.85,8.3,62.47,Average,synthetic_demonstration
+62.9,69.8,11.33,68.47,Average,synthetic_demonstration
+50.76,40.17,2.97,54.84,Needs Improvement,synthetic_demonstration
+69.04,65.8,8.62,67.41,Average,synthetic_demonstration
+96.01,88.41,12.51,82.75,Excellent,synthetic_demonstration
+90.07,90.14,5.38,83.24,Good,synthetic_demonstration
+58.88,71.42,5.04,58.99,Needs Improvement,synthetic_demonstration
+90.16,93.16,4.31,96.46,Excellent,synthetic_demonstration
+59.48,67.51,3.12,62.63,Average,synthetic_demonstration
+94.14,92.45,1.2,92.14,Excellent,synthetic_demonstration
+92.61,89.94,4.66,90.25,Excellent,synthetic_demonstration
+98.8,97.02,2.13,89.33,Excellent,synthetic_demonstration
+86.41,79.55,6.36,84.71,Good,synthetic_demonstration
+76.96,67.91,9.3,62.84,Average,synthetic_demonstration
+75.06,78.46,10.5,82.16,Good,synthetic_demonstration
+93.0,83.76,3.96,90.16,Good,synthetic_demonstration
+71.56,65.03,2.55,62.01,Average,synthetic_demonstration
+90.64,81.46,9.47,87.9,Excellent,synthetic_demonstration
+56.91,64.88,5.35,57.32,Average,synthetic_demonstration
+84.85,80.41,7.66,79.96,Good,synthetic_demonstration
+71.31,67.61,4.25,62.17,Average,synthetic_demonstration
+84.94,82.31,1.76,77.84,Good,synthetic_demonstration
+75.61,71.28,9.0,57.49,Average,synthetic_demonstration
+84.07,83.83,2.3,85.48,Good,synthetic_demonstration
+81.8,71.79,9.45,92.16,Good,synthetic_demonstration
+95.37,99.77,6.86,93.32,Excellent,synthetic_demonstration
+86.3,78.61,21.75,80.09,Good,synthetic_demonstration
+69.21,62.11,2.8,44.47,Needs Improvement,synthetic_demonstration
+80.68,84.52,6.03,82.53,Good,synthetic_demonstration
+85.58,67.13,1.39,58.41,Average,synthetic_demonstration
+73.58,71.18,3.34,54.79,Average,synthetic_demonstration
+91.95,90.72,0.91,92.15,Excellent,synthetic_demonstration
+81.78,85.03,8.6,88.2,Good,synthetic_demonstration
+95.61,90.39,3.36,97.58,Excellent,synthetic_demonstration
+52.49,53.31,2.25,52.59,Needs Improvement,synthetic_demonstration
+86.62,86.64,8.33,76.78,Good,synthetic_demonstration
+96.99,81.6,7.06,92.41,Good,synthetic_demonstration
+59.24,65.77,9.6,45.82,Average,synthetic_demonstration
+94.99,98.45,4.8,90.64,Excellent,synthetic_demonstration
+54.25,47.12,5.2,53.87,Needs Improvement,synthetic_demonstration
+54.06,64.94,5.88,68.94,Needs Improvement,synthetic_demonstration
+95.54,94.5,8.14,88.8,Excellent,synthetic_demonstration
+93.14,95.8,2.36,79.46,Good,synthetic_demonstration
+87.8,94.14,2.58,91.26,Excellent,synthetic_demonstration
+90.28,83.16,4.8,77.05,Good,synthetic_demonstration
+63.57,47.03,1.91,53.63,Needs Improvement,synthetic_demonstration
+85.48,80.07,1.16,74.73,Good,synthetic_demonstration
+66.79,54.37,3.74,52.89,Needs Improvement,synthetic_demonstration
+91.54,89.1,2.69,84.55,Excellent,synthetic_demonstration
+67.19,72.03,1.89,73.98,Average,synthetic_demonstration
+58.57,56.13,7.99,53.83,Needs Improvement,synthetic_demonstration
+77.27,84.03,3.47,86.48,Good,synthetic_demonstration
+78.85,87.15,5.6,77.48,Good,synthetic_demonstration
+71.81,69.22,4.49,60.75,Average,synthetic_demonstration
+97.77,86.97,2.0,92.53,Excellent,synthetic_demonstration
+95.86,86.73,3.59,86.32,Good,synthetic_demonstration
+76.91,84.84,6.26,79.15,Good,synthetic_demonstration
+100.0,94.04,9.06,92.76,Excellent,synthetic_demonstration
+60.81,49.08,3.73,48.81,Needs Improvement,synthetic_demonstration
+93.82,87.67,2.26,98.57,Excellent,synthetic_demonstration
+63.58,47.7,7.43,55.58,Needs Improvement,synthetic_demonstration
+88.48,92.83,1.24,97.08,Excellent,synthetic_demonstration
+70.69,90.08,4.8,88.06,Good,synthetic_demonstration
+63.79,55.57,11.54,61.36,Average,synthetic_demonstration
+73.04,74.47,8.52,69.28,Average,synthetic_demonstration
+82.51,79.3,2.76,77.01,Good,synthetic_demonstration
+96.24,95.79,2.36,85.07,Excellent,synthetic_demonstration
+66.46,55.55,8.25,46.42,Needs Improvement,synthetic_demonstration
+89.79,79.57,11.97,82.72,Good,synthetic_demonstration
+90.72,84.95,9.08,87.61,Good,synthetic_demonstration
+92.53,95.56,2.1,88.17,Excellent,synthetic_demonstration
+58.4,59.11,8.5,49.14,Needs Improvement,synthetic_demonstration
+96.86,91.41,15.59,93.47,Excellent,synthetic_demonstration
+61.35,65.93,4.75,47.13,Needs Improvement,synthetic_demonstration
+78.11,60.62,2.28,65.85,Average,synthetic_demonstration
+69.29,60.17,1.32,61.21,Average,synthetic_demonstration
+100.0,91.23,6.79,92.12,Excellent,synthetic_demonstration
+96.44,93.37,6.15,94.15,Excellent,synthetic_demonstration
+97.78,83.03,2.28,90.0,Good,synthetic_demonstration
+76.57,72.96,4.3,70.38,Good,synthetic_demonstration
+85.3,78.16,6.62,82.8,Good,synthetic_demonstration
+76.62,78.71,7.66,76.27,Good,synthetic_demonstration
+60.59,53.51,3.37,57.46,Needs Improvement,synthetic_demonstration
+64.18,68.21,15.38,53.38,Needs Improvement,synthetic_demonstration
+86.27,88.61,1.01,82.58,Excellent,synthetic_demonstration
+86.2,92.37,7.49,74.7,Good,synthetic_demonstration
+92.07,100.0,6.83,93.12,Excellent,synthetic_demonstration
+77.42,71.43,9.18,61.96,Average,synthetic_demonstration
+78.67,71.84,3.97,66.13,Good,synthetic_demonstration
+77.84,65.92,17.02,65.12,Average,synthetic_demonstration
+64.72,57.64,2.06,48.26,Needs Improvement,synthetic_demonstration
+74.94,82.28,10.64,80.2,Good,synthetic_demonstration
+77.84,67.43,1.03,64.0,Average,synthetic_demonstration
+61.97,62.24,14.68,41.71,Needs Improvement,synthetic_demonstration
+78.75,76.5,0.49,84.21,Good,synthetic_demonstration
+83.7,80.93,10.4,89.25,Excellent,synthetic_demonstration
+96.12,96.05,1.13,87.88,Excellent,synthetic_demonstration
+65.26,68.98,13.11,65.17,Average,synthetic_demonstration
+71.34,51.86,5.53,46.19,Needs Improvement,synthetic_demonstration
+81.4,68.9,20.18,68.53,Average,synthetic_demonstration
+88.41,87.94,8.97,86.7,Excellent,synthetic_demonstration
+72.84,72.59,6.52,69.58,Average,synthetic_demonstration
+100.0,96.79,3.17,86.08,Excellent,synthetic_demonstration
+97.95,96.45,1.94,88.24,Excellent,synthetic_demonstration
+74.06,64.94,1.52,45.42,Needs Improvement,synthetic_demonstration
+72.34,69.43,15.04,73.73,Average,synthetic_demonstration
+83.46,77.24,5.83,81.16,Good,synthetic_demonstration
+92.49,93.73,6.96,90.92,Excellent,synthetic_demonstration
+93.56,93.18,7.43,94.26,Excellent,synthetic_demonstration
+75.35,57.38,9.39,53.99,Needs Improvement,synthetic_demonstration
+99.36,90.86,7.19,90.53,Excellent,synthetic_demonstration
+65.2,72.44,6.86,60.26,Average,synthetic_demonstration
+94.95,84.79,2.16,81.16,Good,synthetic_demonstration
+85.64,59.34,6.98,55.01,Average,synthetic_demonstration
+66.5,59.51,1.41,51.13,Needs Improvement,synthetic_demonstration
+74.11,76.9,10.63,70.94,Average,synthetic_demonstration
+78.56,67.0,4.84,61.25,Average,synthetic_demonstration
+77.76,78.99,10.81,66.25,Good,synthetic_demonstration
+82.29,82.83,4.02,81.47,Good,synthetic_demonstration
+66.1,76.52,2.31,80.44,Average,synthetic_demonstration
+82.79,70.22,10.31,67.29,Average,synthetic_demonstration
+87.67,86.34,2.82,74.82,Good,synthetic_demonstration
+88.32,82.5,1.83,85.55,Good,synthetic_demonstration
+66.12,62.69,3.69,64.36,Average,synthetic_demonstration
+46.85,54.07,10.15,47.16,Needs Improvement,synthetic_demonstration
+62.97,55.16,6.64,45.78,Needs Improvement,synthetic_demonstration
+73.96,72.43,2.51,79.45,Good,synthetic_demonstration
+90.65,77.77,10.4,89.8,Good,synthetic_demonstration
+94.64,94.49,1.77,94.76,Excellent,synthetic_demonstration
+69.83,48.34,2.73,52.62,Needs Improvement,synthetic_demonstration
+66.12,65.15,0.82,74.76,Average,synthetic_demonstration
+88.44,83.44,11.39,72.68,Good,synthetic_demonstration
+54.34,62.95,7.01,54.52,Needs Improvement,synthetic_demonstration
+67.98,60.76,6.34,81.68,Average,synthetic_demonstration
+94.32,90.72,4.28,90.05,Excellent,synthetic_demonstration
+81.79,82.83,6.14,79.61,Good,synthetic_demonstration
+70.23,66.91,2.85,72.6,Average,synthetic_demonstration
+79.6,68.41,1.0,77.97,Good,synthetic_demonstration
+96.01,85.64,6.22,89.09,Excellent,synthetic_demonstration
+66.22,41.53,10.62,63.06,Needs Improvement,synthetic_demonstration
+78.89,82.07,5.75,78.92,Good,synthetic_demonstration
+67.62,72.6,5.35,80.01,Average,synthetic_demonstration
+47.94,38.74,10.96,57.77,Needs Improvement,synthetic_demonstration
+51.27,61.61,24.92,50.52,Needs Improvement,synthetic_demonstration
+97.5,93.98,5.7,92.06,Excellent,synthetic_demonstration
+78.61,80.38,1.48,85.06,Good,synthetic_demonstration
+81.6,72.7,5.49,75.3,Average,synthetic_demonstration
+83.3,95.93,5.56,77.68,Good,synthetic_demonstration
+91.01,92.32,6.79,100.0,Excellent,synthetic_demonstration
+95.73,100.0,7.73,88.5,Excellent,synthetic_demonstration
+78.44,83.29,4.18,83.75,Good,synthetic_demonstration
+89.27,78.62,2.06,80.78,Good,synthetic_demonstration
+95.58,89.06,6.73,89.17,Good,synthetic_demonstration
+84.14,65.41,6.38,71.39,Average,synthetic_demonstration
+93.82,76.26,6.48,85.75,Good,synthetic_demonstration
+68.21,75.82,3.19,76.12,Good,synthetic_demonstration
+100.0,83.09,3.78,75.45,Good,synthetic_demonstration
+63.22,55.17,4.99,54.76,Needs Improvement,synthetic_demonstration
+75.74,65.96,10.01,80.0,Average,synthetic_demonstration
+73.67,71.65,14.15,66.12,Average,synthetic_demonstration
+55.37,65.09,10.69,46.73,Needs Improvement,synthetic_demonstration
+55.75,50.0,13.66,59.51,Needs Improvement,synthetic_demonstration
+52.85,63.41,13.23,46.53,Needs Improvement,synthetic_demonstration
+64.52,55.72,7.8,53.91,Needs Improvement,synthetic_demonstration
+92.31,87.35,5.33,92.91,Excellent,synthetic_demonstration
+77.79,78.04,2.23,84.51,Good,synthetic_demonstration
+90.13,90.67,5.25,85.23,Excellent,synthetic_demonstration
+69.25,57.81,0.97,59.36,Average,synthetic_demonstration
+87.28,83.78,6.6,80.56,Good,synthetic_demonstration
+76.26,71.44,5.52,80.17,Good,synthetic_demonstration
+63.95,55.83,5.54,52.16,Needs Improvement,synthetic_demonstration
+69.13,71.11,3.17,65.97,Average,synthetic_demonstration
+94.79,98.01,2.9,85.77,Excellent,synthetic_demonstration
+95.29,100.0,5.61,85.14,Excellent,synthetic_demonstration
+89.93,88.83,7.95,90.1,Excellent,synthetic_demonstration
+92.2,77.04,4.73,80.5,Good,synthetic_demonstration
+99.5,97.27,6.41,92.21,Excellent,synthetic_demonstration
+85.86,88.86,6.46,75.74,Good,synthetic_demonstration
+92.2,63.74,1.34,65.36,Average,synthetic_demonstration
+54.27,69.39,4.2,59.43,Needs Improvement,synthetic_demonstration
+56.87,58.51,4.06,52.69,Needs Improvement,synthetic_demonstration
+68.26,62.84,6.42,90.26,Good,synthetic_demonstration
+55.04,63.07,6.07,49.39,Needs Improvement,synthetic_demonstration
+88.64,82.7,3.69,84.51,Good,synthetic_demonstration
+77.99,88.76,5.11,82.64,Good,synthetic_demonstration
+63.89,57.06,11.56,57.83,Average,synthetic_demonstration
+100.0,88.9,8.17,92.1,Excellent,synthetic_demonstration
+96.9,85.24,4.01,92.71,Excellent,synthetic_demonstration
+64.04,49.62,4.99,58.29,Average,synthetic_demonstration
+54.52,42.32,6.83,55.71,Needs Improvement,synthetic_demonstration
+93.64,94.07,8.15,80.87,Excellent,synthetic_demonstration
+70.89,43.93,4.78,48.06,Needs Improvement,synthetic_demonstration
+97.86,92.91,8.95,88.65,Excellent,synthetic_demonstration
+89.9,68.33,1.59,79.41,Average,synthetic_demonstration
+89.0,95.21,1.4,86.08,Excellent,synthetic_demonstration
+77.88,73.05,4.78,82.6,Good,synthetic_demonstration
+96.19,88.43,4.4,88.84,Excellent,synthetic_demonstration
+73.01,87.18,3.22,84.33,Good,synthetic_demonstration
+75.03,78.3,2.59,70.59,Average,synthetic_demonstration
+91.81,100.0,6.45,100.0,Excellent,synthetic_demonstration
+97.11,100.0,5.66,92.57,Excellent,synthetic_demonstration
+73.71,63.7,8.85,50.88,Average,synthetic_demonstration
+87.57,81.75,2.68,69.5,Good,synthetic_demonstration
+79.37,75.5,8.32,77.91,Good,synthetic_demonstration
+68.92,71.11,2.71,68.81,Average,synthetic_demonstration
+87.84,88.17,4.44,86.13,Excellent,synthetic_demonstration
+95.42,91.69,3.27,86.46,Excellent,synthetic_demonstration
+84.34,89.58,6.75,89.53,Good,synthetic_demonstration
+86.67,96.15,8.6,86.81,Excellent,synthetic_demonstration
+62.29,55.46,3.84,49.81,Needs Improvement,synthetic_demonstration
+87.92,77.14,1.67,79.89,Good,synthetic_demonstration
+94.1,97.97,5.37,94.09,Excellent,synthetic_demonstration
+82.89,69.64,3.99,64.92,Average,synthetic_demonstration
+72.16,50.46,3.99,61.92,Average,synthetic_demonstration
+78.94,76.91,5.17,71.2,Good,synthetic_demonstration
+80.66,88.92,2.0,76.24,Good,synthetic_demonstration
+72.22,78.04,6.51,70.44,Good,synthetic_demonstration
+63.21,73.58,1.57,69.43,Average,synthetic_demonstration
+63.22,71.14,6.98,52.81,Average,synthetic_demonstration
+84.68,61.25,2.69,64.99,Average,synthetic_demonstration
+100.0,95.62,5.66,92.27,Excellent,synthetic_demonstration
+95.05,96.9,11.87,83.96,Excellent,synthetic_demonstration
+85.17,88.08,3.61,79.52,Good,synthetic_demonstration
+69.89,69.36,11.47,61.54,Average,synthetic_demonstration
+55.19,74.18,10.12,62.93,Average,synthetic_demonstration
+100.0,93.22,2.16,91.8,Excellent,synthetic_demonstration
+61.96,55.46,4.64,68.22,Average,synthetic_demonstration
+67.14,75.32,2.17,65.98,Average,synthetic_demonstration
+62.15,76.31,14.21,55.64,Average,synthetic_demonstration
+66.85,63.21,14.49,71.23,Average,synthetic_demonstration
+47.32,64.1,7.71,46.97,Needs Improvement,synthetic_demonstration
+54.99,57.56,8.08,58.99,Needs Improvement,synthetic_demonstration
+93.08,90.8,4.36,86.61,Excellent,synthetic_demonstration
+83.25,78.5,2.49,70.4,Good,synthetic_demonstration
+92.84,85.32,3.19,84.19,Excellent,synthetic_demonstration
+94.24,94.47,12.89,88.37,Excellent,synthetic_demonstration
+74.06,63.53,3.07,63.8,Average,synthetic_demonstration
+97.92,89.34,15.53,93.77,Excellent,synthetic_demonstration
+87.16,85.73,0.79,69.87,Good,synthetic_demonstration
+85.86,76.67,2.88,73.69,Good,synthetic_demonstration
+89.97,96.21,0.58,90.45,Excellent,synthetic_demonstration
+92.4,95.69,2.74,86.36,Excellent,synthetic_demonstration
+85.22,91.72,5.5,88.14,Good,synthetic_demonstration
+78.72,63.13,4.15,76.56,Average,synthetic_demonstration
+66.27,48.05,4.97,58.72,Needs Improvement,synthetic_demonstration
+87.44,89.43,5.24,98.51,Excellent,synthetic_demonstration
+91.5,88.56,2.42,91.38,Good,synthetic_demonstration
+58.49,60.61,3.54,61.79,Average,synthetic_demonstration
+75.23,85.71,2.81,77.62,Good,synthetic_demonstration
+51.51,58.54,3.68,34.26,Needs Improvement,synthetic_demonstration
+78.69,62.3,2.49,63.0,Average,synthetic_demonstration
+74.07,78.7,4.02,67.26,Average,synthetic_demonstration
+69.18,71.78,3.12,64.3,Average,synthetic_demonstration
+84.96,83.09,5.87,72.07,Good,synthetic_demonstration
+81.47,81.65,4.82,77.06,Good,synthetic_demonstration
+76.08,72.19,2.8,65.64,Average,synthetic_demonstration
+91.72,77.55,3.83,88.52,Good,synthetic_demonstration
+94.71,93.73,3.58,86.98,Excellent,synthetic_demonstration
+97.76,88.0,9.84,86.85,Excellent,synthetic_demonstration
+70.73,53.7,5.53,60.36,Average,synthetic_demonstration
+85.87,79.16,14.38,76.2,Good,synthetic_demonstration
+73.08,64.55,8.47,71.19,Average,synthetic_demonstration
+86.83,71.92,1.23,66.49,Good,synthetic_demonstration
+95.3,93.66,5.0,99.32,Excellent,synthetic_demonstration
+84.04,69.89,15.46,65.94,Good,synthetic_demonstration
+75.74,73.63,5.33,78.28,Good,synthetic_demonstration
+92.77,89.16,3.43,79.15,Excellent,synthetic_demonstration
+44.4,48.71,6.23,45.72,Needs Improvement,synthetic_demonstration
+84.41,93.63,6.75,86.41,Excellent,synthetic_demonstration
+87.69,71.09,2.41,87.55,Good,synthetic_demonstration
+72.9,68.44,3.74,64.64,Average,synthetic_demonstration
+82.42,85.36,5.3,84.98,Good,synthetic_demonstration
+57.34,62.24,3.42,55.1,Needs Improvement,synthetic_demonstration
+49.36,65.06,2.5,54.5,Average,synthetic_demonstration
+83.75,87.88,8.65,90.02,Excellent,synthetic_demonstration
+93.78,86.7,9.71,97.53,Good,synthetic_demonstration
+68.87,65.59,4.84,71.93,Average,synthetic_demonstration
+99.08,86.53,4.22,89.71,Excellent,synthetic_demonstration
+75.83,66.04,4.94,74.51,Average,synthetic_demonstration
+93.75,84.73,5.97,69.79,Good,synthetic_demonstration
+71.93,63.44,7.92,59.92,Average,synthetic_demonstration
+69.0,45.76,9.03,68.69,Needs Improvement,synthetic_demonstration
+81.61,82.06,3.13,80.06,Good,synthetic_demonstration
+75.53,68.61,8.39,67.77,Average,synthetic_demonstration
+88.63,81.03,1.55,89.02,Good,synthetic_demonstration
+78.88,55.6,7.78,73.78,Average,synthetic_demonstration
+47.49,57.42,2.76,52.49,Needs Improvement,synthetic_demonstration
+72.5,83.78,1.43,74.18,Good,synthetic_demonstration
+90.29,97.2,10.69,93.61,Excellent,synthetic_demonstration
+94.78,90.47,6.47,91.91,Excellent,synthetic_demonstration
+88.21,91.28,16.08,92.64,Excellent,synthetic_demonstration
+82.01,74.76,1.47,73.97,Good,synthetic_demonstration
+58.5,63.18,7.62,68.72,Average,synthetic_demonstration
+63.92,53.1,2.93,61.77,Needs Improvement,synthetic_demonstration
+72.89,58.53,1.87,70.63,Average,synthetic_demonstration
+64.81,57.45,3.58,55.59,Average,synthetic_demonstration
+82.08,79.21,9.88,69.47,Good,synthetic_demonstration
+93.76,92.31,3.57,99.03,Excellent,synthetic_demonstration
+74.34,69.74,5.82,78.53,Average,synthetic_demonstration
+61.44,81.06,8.85,80.99,Average,synthetic_demonstration
+62.85,68.53,8.82,75.41,Average,synthetic_demonstration
+94.24,88.23,6.59,89.06,Excellent,synthetic_demonstration
+72.29,77.8,8.88,70.33,Average,synthetic_demonstration
+60.16,60.85,2.2,46.36,Needs Improvement,synthetic_demonstration
+69.45,76.58,7.67,67.3,Average,synthetic_demonstration
+82.03,85.31,5.22,70.49,Good,synthetic_demonstration
+73.14,82.23,1.58,70.25,Good,synthetic_demonstration
+53.23,48.89,4.0,51.04,Needs Improvement,synthetic_demonstration
+71.62,69.03,6.03,71.33,Average,synthetic_demonstration
+75.96,82.03,6.14,79.06,Good,synthetic_demonstration
+89.69,88.86,6.5,92.09,Excellent,synthetic_demonstration
+88.65,99.74,13.13,94.45,Excellent,synthetic_demonstration
+85.32,94.86,5.67,85.65,Excellent,synthetic_demonstration
+97.5,90.62,2.6,91.06,Excellent,synthetic_demonstration
+59.73,43.99,5.19,50.73,Needs Improvement,synthetic_demonstration
+53.0,61.64,8.13,45.76,Needs Improvement,synthetic_demonstration
+100.0,96.88,8.9,87.64,Excellent,synthetic_demonstration
+91.62,92.89,12.49,85.53,Excellent,synthetic_demonstration
+63.06,51.48,2.24,68.16,Average,synthetic_demonstration
+76.09,72.07,2.29,65.75,Average,synthetic_demonstration
+69.44,65.77,6.54,72.1,Average,synthetic_demonstration
+99.88,93.0,3.7,90.77,Excellent,synthetic_demonstration
+74.26,84.15,8.42,75.04,Good,synthetic_demonstration
+91.17,79.29,10.38,75.06,Good,synthetic_demonstration
+90.74,77.55,5.65,76.67,Good,synthetic_demonstration
+50.3,44.59,1.18,66.58,Average,synthetic_demonstration
+75.27,60.29,8.45,61.22,Average,synthetic_demonstration
+70.77,72.44,7.77,64.12,Average,synthetic_demonstration
+58.62,57.04,5.42,62.41,Needs Improvement,synthetic_demonstration
+88.11,69.79,6.78,87.44,Good,synthetic_demonstration
+92.82,83.29,6.21,75.15,Good,synthetic_demonstration
+94.98,82.72,9.31,90.36,Good,synthetic_demonstration
+83.41,84.0,5.91,85.47,Good,synthetic_demonstration
+98.42,88.19,0.48,94.85,Excellent,synthetic_demonstration
+65.75,64.07,9.39,49.87,Average,synthetic_demonstration
+96.01,90.17,5.49,97.12,Excellent,synthetic_demonstration
+95.66,92.3,11.07,94.21,Excellent,synthetic_demonstration
+85.08,84.31,3.19,76.23,Good,synthetic_demonstration
+97.06,84.88,8.74,91.74,Excellent,synthetic_demonstration
+93.19,93.65,6.24,85.37,Excellent,synthetic_demonstration
+88.21,69.97,10.69,76.78,Good,synthetic_demonstration
+77.67,68.89,27.52,76.96,Good,synthetic_demonstration
+55.74,43.7,11.87,37.38,Needs Improvement,synthetic_demonstration
+65.82,60.67,1.9,44.24,Average,synthetic_demonstration
+72.9,71.98,3.08,62.74,Average,synthetic_demonstration
+54.37,48.7,5.88,60.69,Needs Improvement,synthetic_demonstration
+77.52,73.31,6.06,83.43,Good,synthetic_demonstration
+37.82,54.05,16.16,54.2,Needs Improvement,synthetic_demonstration
+96.04,87.18,4.63,85.73,Excellent,synthetic_demonstration
+61.33,49.51,11.1,43.24,Needs Improvement,synthetic_demonstration
+73.36,79.55,7.95,68.64,Average,synthetic_demonstration
+59.58,61.23,17.86,44.24,Needs Improvement,synthetic_demonstration
+95.03,90.01,6.7,91.13,Excellent,synthetic_demonstration
+96.4,84.93,7.27,89.15,Good,synthetic_demonstration
+98.17,90.68,10.82,86.0,Excellent,synthetic_demonstration
+64.81,59.41,8.8,50.43,Needs Improvement,synthetic_demonstration
+80.86,73.3,1.63,78.28,Good,synthetic_demonstration
+63.09,57.41,4.07,38.77,Needs Improvement,synthetic_demonstration
+78.43,75.31,6.16,83.21,Good,synthetic_demonstration
+92.71,99.04,9.57,78.97,Excellent,synthetic_demonstration
+90.22,93.4,2.26,85.99,Good,synthetic_demonstration
+69.88,72.13,3.21,78.15,Average,synthetic_demonstration
+71.11,71.59,6.95,71.29,Good,synthetic_demonstration
+52.05,36.17,10.59,57.25,Needs Improvement,synthetic_demonstration
+85.56,76.49,5.72,79.8,Good,synthetic_demonstration
+93.66,78.99,12.78,86.96,Good,synthetic_demonstration
+67.13,63.48,3.04,62.7,Average,synthetic_demonstration
+46.13,60.55,11.03,44.75,Needs Improvement,synthetic_demonstration
+67.1,65.78,6.83,79.9,Average,synthetic_demonstration
+91.69,88.85,5.09,89.18,Excellent,synthetic_demonstration
+56.74,62.17,9.59,58.51,Needs Improvement,synthetic_demonstration
+66.8,44.78,5.19,37.76,Needs Improvement,synthetic_demonstration
+89.02,90.61,3.72,82.96,Good,synthetic_demonstration
+63.76,66.93,13.44,50.03,Needs Improvement,synthetic_demonstration
+59.18,57.1,15.46,49.71,Needs Improvement,synthetic_demonstration
+50.3,66.6,4.09,33.66,Needs Improvement,synthetic_demonstration
+88.62,89.53,4.66,76.68,Good,synthetic_demonstration
+50.31,59.78,6.82,53.68,Needs Improvement,synthetic_demonstration
+65.36,53.77,3.92,48.5,Needs Improvement,synthetic_demonstration
+72.26,54.71,4.72,64.86,Average,synthetic_demonstration
+61.36,69.65,4.27,61.84,Average,synthetic_demonstration
+72.02,73.63,18.13,68.12,Good,synthetic_demonstration
+81.54,88.18,5.08,87.08,Good,synthetic_demonstration
+89.66,93.41,8.83,96.62,Excellent,synthetic_demonstration
+73.44,63.28,2.99,58.77,Average,synthetic_demonstration
+69.16,55.57,2.89,49.26,Needs Improvement,synthetic_demonstration
+100.0,84.85,3.32,94.33,Excellent,synthetic_demonstration
+72.84,72.27,12.52,72.44,Good,synthetic_demonstration
+79.0,79.81,10.72,72.98,Average,synthetic_demonstration
+47.67,60.58,10.49,56.17,Needs Improvement,synthetic_demonstration
+72.3,65.27,5.51,71.78,Average,synthetic_demonstration
+63.63,70.06,7.43,73.87,Average,synthetic_demonstration
+67.67,52.3,4.33,42.91,Needs Improvement,synthetic_demonstration
+64.79,62.91,2.64,53.1,Average,synthetic_demonstration
+86.46,100.0,2.53,86.43,Excellent,synthetic_demonstration
+60.13,46.53,4.24,57.9,Needs Improvement,synthetic_demonstration
+55.89,48.31,3.11,52.9,Needs Improvement,synthetic_demonstration
+88.2,94.29,6.77,75.76,Good,synthetic_demonstration
+95.07,81.5,4.26,94.16,Excellent,synthetic_demonstration
+100.0,98.55,7.22,91.14,Excellent,synthetic_demonstration
+54.22,67.0,5.05,49.51,Needs Improvement,synthetic_demonstration
+66.31,73.47,1.11,76.06,Average,synthetic_demonstration
+97.32,90.23,9.14,90.74,Excellent,synthetic_demonstration
+75.54,84.67,4.07,86.32,Good,synthetic_demonstration
+89.76,94.02,11.1,85.95,Good,synthetic_demonstration
+65.61,71.36,6.73,72.9,Average,synthetic_demonstration
+89.32,75.62,8.75,85.25,Good,synthetic_demonstration
+53.81,51.14,6.63,67.91,Needs Improvement,synthetic_demonstration
+59.68,81.44,2.29,59.91,Average,synthetic_demonstration
+71.09,61.11,2.81,65.99,Average,synthetic_demonstration
+92.92,98.09,0.43,86.4,Excellent,synthetic_demonstration
+92.56,95.66,8.23,86.03,Excellent,synthetic_demonstration
+89.34,93.57,3.05,89.65,Excellent,synthetic_demonstration
+88.04,89.1,16.75,81.19,Good,synthetic_demonstration
+57.85,57.94,5.87,55.83,Needs Improvement,synthetic_demonstration
+88.52,93.96,6.8,85.4,Excellent,synthetic_demonstration
+62.91,57.96,1.78,46.71,Needs Improvement,synthetic_demonstration
+74.89,63.27,7.83,67.8,Average,synthetic_demonstration
+73.52,56.41,1.62,66.92,Average,synthetic_demonstration
+95.42,89.98,12.13,85.92,Excellent,synthetic_demonstration
+93.92,94.62,12.87,83.41,Excellent,synthetic_demonstration
+88.67,91.88,11.88,92.99,Excellent,synthetic_demonstration
+93.49,88.98,6.13,90.15,Excellent,synthetic_demonstration
+81.48,77.68,5.69,80.25,Good,synthetic_demonstration
+71.21,73.36,5.99,65.97,Average,synthetic_demonstration
+89.56,100.0,19.24,91.14,Excellent,synthetic_demonstration
+86.51,87.01,5.49,70.63,Good,synthetic_demonstration
+67.19,75.77,10.52,62.45,Average,synthetic_demonstration
+64.48,61.19,8.49,45.56,Average,synthetic_demonstration
+64.81,75.34,4.18,63.13,Average,synthetic_demonstration
+87.24,80.49,5.06,86.78,Good,synthetic_demonstration
+72.89,72.58,15.43,76.99,Good,synthetic_demonstration
+47.26,64.39,1.23,69.51,Average,synthetic_demonstration
+62.86,54.6,3.93,60.89,Average,synthetic_demonstration
+60.35,81.67,3.61,56.93,Average,synthetic_demonstration
+95.04,92.23,8.63,90.74,Excellent,synthetic_demonstration
+69.92,67.95,12.84,72.53,Good,synthetic_demonstration
+92.33,95.66,6.59,87.12,Excellent,synthetic_demonstration
+55.64,65.0,8.19,50.85,Needs Improvement,synthetic_demonstration
+91.21,77.63,2.85,70.1,Good,synthetic_demonstration
+93.29,91.41,4.84,91.05,Excellent,synthetic_demonstration
+61.29,54.96,1.72,53.73,Needs Improvement,synthetic_demonstration
+81.92,82.07,1.97,85.32,Excellent,synthetic_demonstration
+45.15,49.22,9.5,50.71,Needs Improvement,synthetic_demonstration
+41.16,56.23,4.45,44.69,Needs Improvement,synthetic_demonstration
+70.8,74.91,3.45,79.38,Average,synthetic_demonstration
+75.67,85.5,7.41,66.18,Average,synthetic_demonstration
+71.5,53.49,2.19,50.53,Needs Improvement,synthetic_demonstration
+47.88,62.75,5.48,48.18,Needs Improvement,synthetic_demonstration
+78.99,90.64,4.99,82.47,Good,synthetic_demonstration
+83.29,65.27,4.18,67.26,Average,synthetic_demonstration
+63.87,65.08,8.31,61.06,Average,synthetic_demonstration
+51.31,66.97,5.36,66.52,Average,synthetic_demonstration
+84.5,77.87,2.47,81.58,Good,synthetic_demonstration
+67.71,76.61,4.28,68.65,Average,synthetic_demonstration
+78.53,72.35,5.03,69.65,Good,synthetic_demonstration
+55.58,62.26,4.6,63.08,Average,synthetic_demonstration
+93.37,90.51,2.42,93.32,Excellent,synthetic_demonstration
+91.25,96.8,16.89,99.09,Excellent,synthetic_demonstration
+61.85,51.57,19.33,62.8,Needs Improvement,synthetic_demonstration
+66.45,52.1,2.47,60.15,Needs Improvement,synthetic_demonstration
+87.61,83.23,3.13,77.74,Good,synthetic_demonstration
+87.8,87.39,0.49,89.39,Excellent,synthetic_demonstration
+54.6,41.13,14.13,49.91,Needs Improvement,synthetic_demonstration
+64.99,58.57,1.19,53.13,Needs Improvement,synthetic_demonstration
+65.39,60.73,15.07,49.7,Needs Improvement,synthetic_demonstration
+77.17,59.84,5.07,60.74,Average,synthetic_demonstration
+85.58,85.47,4.87,88.1,Good,synthetic_demonstration
+94.82,88.49,5.32,91.2,Excellent,synthetic_demonstration
+72.27,72.57,1.87,66.49,Average,synthetic_demonstration
+95.2,97.94,4.71,82.63,Excellent,synthetic_demonstration
+75.97,65.76,3.65,66.6,Average,synthetic_demonstration
+66.37,70.15,22.75,44.02,Needs Improvement,synthetic_demonstration
+92.22,90.49,3.08,95.77,Excellent,synthetic_demonstration
+78.08,78.3,3.6,71.1,Good,synthetic_demonstration
+95.18,93.64,5.38,90.87,Excellent,synthetic_demonstration
+82.45,84.57,2.04,91.17,Good,synthetic_demonstration
+67.48,71.99,9.03,44.39,Needs Improvement,synthetic_demonstration
+87.4,79.61,7.6,78.31,Good,synthetic_demonstration
+94.99,89.33,3.89,80.74,Good,synthetic_demonstration
+94.41,88.76,11.5,92.55,Good,synthetic_demonstration
+73.39,70.61,3.7,71.76,Good,synthetic_demonstration
+89.06,92.92,4.56,100.0,Excellent,synthetic_demonstration
+74.0,33.77,1.4,64.81,Needs Improvement,synthetic_demonstration
+73.14,82.2,3.43,75.81,Good,synthetic_demonstration
+66.9,71.98,1.47,72.5,Average,synthetic_demonstration
+90.87,99.33,7.04,85.87,Excellent,synthetic_demonstration
+79.55,69.57,1.04,72.14,Average,synthetic_demonstration
+89.32,85.1,4.68,88.4,Excellent,synthetic_demonstration
+91.33,88.95,4.86,86.34,Excellent,synthetic_demonstration
+72.19,77.58,10.54,53.54,Average,synthetic_demonstration
+64.56,57.91,3.12,60.16,Needs Improvement,synthetic_demonstration
+72.02,55.59,3.78,39.47,Needs Improvement,synthetic_demonstration
+85.31,76.3,14.25,70.76,Good,synthetic_demonstration
+65.15,65.66,2.19,71.56,Average,synthetic_demonstration
+57.77,57.8,2.12,67.56,Average,synthetic_demonstration
+89.73,94.14,0.95,91.59,Excellent,synthetic_demonstration
+74.03,64.61,16.31,66.6,Average,synthetic_demonstration
+74.3,71.27,0.19,64.35,Average,synthetic_demonstration
+52.95,56.93,8.93,71.44,Average,synthetic_demonstration
+75.54,70.44,6.54,68.49,Average,synthetic_demonstration
+69.79,74.57,4.84,64.11,Average,synthetic_demonstration
+55.94,56.03,5.16,54.05,Needs Improvement,synthetic_demonstration
+67.37,69.0,3.29,50.0,Needs Improvement,synthetic_demonstration
+68.59,54.28,2.04,65.53,Average,synthetic_demonstration
+72.49,65.06,6.74,57.71,Average,synthetic_demonstration
+60.6,58.18,4.19,44.49,Needs Improvement,synthetic_demonstration
+84.05,90.14,0.87,80.65,Good,synthetic_demonstration
+61.4,68.02,9.4,63.37,Average,synthetic_demonstration
+84.48,73.15,14.14,70.34,Average,synthetic_demonstration
+82.82,81.82,2.98,80.03,Good,synthetic_demonstration
+49.41,59.86,3.44,51.18,Needs Improvement,synthetic_demonstration
+78.82,86.12,2.67,93.16,Good,synthetic_demonstration
+62.39,69.36,3.76,81.71,Average,synthetic_demonstration
+71.61,54.77,15.83,56.67,Needs Improvement,synthetic_demonstration
+90.31,79.65,10.35,83.92,Good,synthetic_demonstration
+87.49,92.62,8.9,87.48,Excellent,synthetic_demonstration
+58.72,40.88,5.11,52.71,Needs Improvement,synthetic_demonstration
+74.12,81.37,7.6,77.45,Good,synthetic_demonstration
+78.93,66.48,1.25,59.48,Average,synthetic_demonstration
+65.69,63.04,9.04,64.59,Average,synthetic_demonstration
+64.1,73.51,2.31,60.5,Average,synthetic_demonstration
+64.82,55.91,4.7,70.7,Average,synthetic_demonstration
+90.21,100.0,15.87,90.4,Excellent,synthetic_demonstration
+90.89,81.03,3.08,81.37,Good,synthetic_demonstration
+56.94,75.04,7.67,77.26,Average,synthetic_demonstration
+83.14,70.51,12.43,68.73,Average,synthetic_demonstration
+85.18,79.49,3.43,88.37,Good,synthetic_demonstration
+76.99,66.87,1.16,68.14,Average,synthetic_demonstration
+63.03,57.08,8.93,53.45,Needs Improvement,synthetic_demonstration
+59.65,57.62,11.69,62.14,Average,synthetic_demonstration
+78.67,67.35,4.57,57.06,Average,synthetic_demonstration
+80.84,74.33,1.33,61.25,Average,synthetic_demonstration
+52.2,53.22,9.85,68.14,Average,synthetic_demonstration
+70.83,84.29,7.41,69.99,Good,synthetic_demonstration
+82.34,73.91,2.76,69.49,Good,synthetic_demonstration
+95.8,94.39,11.56,86.88,Excellent,synthetic_demonstration
+69.24,66.04,6.71,63.37,Average,synthetic_demonstration
+68.24,82.08,6.13,76.77,Good,synthetic_demonstration
+94.77,83.54,8.65,84.53,Excellent,synthetic_demonstration
+59.34,64.88,2.63,56.95,Average,synthetic_demonstration
+73.0,65.59,12.75,57.29,Average,synthetic_demonstration
+68.15,56.34,4.01,58.12,Needs Improvement,synthetic_demonstration
+70.9,84.8,1.19,70.19,Good,synthetic_demonstration
+95.52,98.14,8.67,87.2,Excellent,synthetic_demonstration
+87.38,96.18,0.8,92.25,Excellent,synthetic_demonstration
+61.31,53.8,5.0,71.75,Average,synthetic_demonstration
+97.34,81.69,7.21,84.28,Excellent,synthetic_demonstration
+65.12,45.37,1.24,63.01,Average,synthetic_demonstration
+87.41,90.37,9.27,92.78,Excellent,synthetic_demonstration
+86.1,79.42,1.74,84.66,Good,synthetic_demonstration
+92.69,93.06,2.7,79.74,Excellent,synthetic_demonstration
+79.41,85.19,7.02,77.96,Good,synthetic_demonstration
+81.95,79.03,7.01,83.04,Good,synthetic_demonstration
+75.57,87.39,7.65,73.88,Good,synthetic_demonstration
+60.53,62.63,1.52,53.63,Needs Improvement,synthetic_demonstration
+68.1,65.91,6.59,78.82,Average,synthetic_demonstration
+82.37,87.5,2.46,79.77,Good,synthetic_demonstration
+97.2,91.44,11.21,90.63,Excellent,synthetic_demonstration
+96.1,95.73,4.39,87.37,Excellent,synthetic_demonstration
+59.01,59.69,8.64,54.47,Needs Improvement,synthetic_demonstration
+81.34,77.1,1.98,87.76,Good,synthetic_demonstration
+76.41,93.06,13.53,87.58,Good,synthetic_demonstration
+88.49,93.94,14.2,90.09,Excellent,synthetic_demonstration
+81.09,62.1,11.84,74.69,Average,synthetic_demonstration
+96.42,95.01,16.06,89.19,Excellent,synthetic_demonstration
+72.57,64.94,7.1,64.54,Average,synthetic_demonstration
+63.1,65.06,0.2,55.29,Average,synthetic_demonstration
+69.28,83.79,2.15,66.92,Average,synthetic_demonstration
+85.18,76.82,10.46,77.93,Good,synthetic_demonstration
+69.22,62.04,4.26,80.94,Average,synthetic_demonstration
+94.79,90.09,1.88,95.72,Excellent,synthetic_demonstration
+65.43,52.94,4.38,70.99,Average,synthetic_demonstration
+80.96,84.63,13.33,86.23,Excellent,synthetic_demonstration
+79.55,76.57,3.89,70.11,Good,synthetic_demonstration
+94.0,92.85,6.42,90.79,Excellent,synthetic_demonstration
+53.85,59.28,5.07,54.65,Needs Improvement,synthetic_demonstration
+100.0,96.03,0.32,86.12,Excellent,synthetic_demonstration
+90.74,88.25,7.5,93.86,Excellent,synthetic_demonstration
+63.68,70.6,5.94,55.75,Average,synthetic_demonstration
+80.71,86.35,16.29,76.69,Good,synthetic_demonstration
+74.52,81.2,7.01,70.6,Average,synthetic_demonstration
+67.5,55.84,15.33,69.47,Average,synthetic_demonstration
+85.31,80.05,1.94,78.68,Good,synthetic_demonstration
+48.72,60.06,5.25,43.39,Needs Improvement,synthetic_demonstration
+59.7,51.69,3.68,53.31,Needs Improvement,synthetic_demonstration
+61.84,61.73,0.79,63.21,Average,synthetic_demonstration
+93.78,89.55,6.93,95.95,Excellent,synthetic_demonstration
+96.77,92.15,9.62,89.6,Excellent,synthetic_demonstration
+71.86,64.68,17.53,67.16,Average,synthetic_demonstration
+81.37,84.23,6.97,85.12,Good,synthetic_demonstration
+70.97,52.15,8.71,47.35,Needs Improvement,synthetic_demonstration
+93.56,92.24,5.66,89.89,Excellent,synthetic_demonstration
+67.24,77.29,2.38,63.04,Average,synthetic_demonstration
+83.56,90.76,8.61,82.67,Good,synthetic_demonstration
+74.28,58.84,4.38,72.97,Average,synthetic_demonstration
+93.58,88.28,2.07,91.16,Excellent,synthetic_demonstration
+99.07,93.98,4.6,93.01,Excellent,synthetic_demonstration
+80.16,81.85,12.57,80.56,Good,synthetic_demonstration
+69.02,85.75,4.61,70.95,Good,synthetic_demonstration
+76.47,81.01,10.92,79.33,Average,synthetic_demonstration
+98.19,90.68,2.74,91.38,Excellent,synthetic_demonstration
+69.18,79.45,1.43,67.4,Average,synthetic_demonstration
+93.17,95.52,6.08,89.02,Excellent,synthetic_demonstration
+86.45,76.39,9.3,76.26,Good,synthetic_demonstration
+60.06,44.41,5.76,46.08,Needs Improvement,synthetic_demonstration
+75.92,71.85,3.81,68.76,Average,synthetic_demonstration
+77.26,80.69,9.31,87.9,Good,synthetic_demonstration
+57.37,66.44,4.15,54.02,Average,synthetic_demonstration
+72.92,68.4,6.35,64.71,Average,synthetic_demonstration
+58.71,60.53,5.09,48.04,Needs Improvement,synthetic_demonstration
+100.0,95.0,0.54,90.32,Excellent,synthetic_demonstration
+52.11,51.21,5.74,43.41,Needs Improvement,synthetic_demonstration
+77.06,72.35,8.88,71.12,Average,synthetic_demonstration
+87.62,80.51,3.06,89.12,Good,synthetic_demonstration
+55.49,58.95,17.16,56.83,Needs Improvement,synthetic_demonstration
+83.61,83.52,4.11,81.87,Good,synthetic_demonstration
+84.82,63.34,3.78,66.95,Average,synthetic_demonstration
+76.58,73.83,9.18,66.09,Good,synthetic_demonstration
+100.0,93.33,7.45,95.09,Excellent,synthetic_demonstration
+90.94,91.14,7.34,91.14,Excellent,synthetic_demonstration
+82.63,71.85,6.34,70.05,Average,synthetic_demonstration
+90.57,98.01,6.72,90.94,Excellent,synthetic_demonstration
+67.19,28.73,12.35,63.81,Needs Improvement,synthetic_demonstration
+83.53,82.95,6.89,86.0,Good,synthetic_demonstration
+73.59,77.33,11.27,77.03,Good,synthetic_demonstration
+83.35,77.34,8.26,82.98,Good,synthetic_demonstration
+76.44,77.2,5.98,81.64,Good,synthetic_demonstration
+92.25,87.32,1.32,93.02,Excellent,synthetic_demonstration
+76.1,60.79,2.24,71.8,Average,synthetic_demonstration
+30.0,63.17,3.68,62.15,Needs Improvement,synthetic_demonstration
+94.06,94.36,12.07,97.74,Excellent,synthetic_demonstration
+80.05,88.93,8.76,79.29,Good,synthetic_demonstration
+89.23,65.15,3.56,82.1,Good,synthetic_demonstration
+94.81,88.23,8.34,96.08,Excellent,synthetic_demonstration
+62.7,60.56,4.38,38.52,Needs Improvement,synthetic_demonstration
+57.34,59.64,2.76,56.09,Average,synthetic_demonstration
+59.93,43.33,7.47,53.75,Average,synthetic_demonstration
+67.33,73.95,2.17,64.12,Average,synthetic_demonstration
+44.03,60.23,4.16,55.08,Needs Improvement,synthetic_demonstration

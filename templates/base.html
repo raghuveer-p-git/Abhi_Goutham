@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ session.get('theme', 'light') }}" data-water-effect="{{ 'on' if session.get('water_effect', True) else 'off' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <!-- Subtle interactive mouse water ripple canvas (non-blocking background layer) -->
+  <canvas id="water-ripple-canvas" aria-hidden="true"></canvas>
+
+  {% if session.get('admin_id') %}
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <!-- Persistent Sidebar Navigation -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Main Navigation">
+      <a href="{{ url_for('analytics.dashboard') }}" class="sidebar-brand">
+        <div class="brand-mark"><i class="bi bi-cpu-fill"></i></div>
+        <div>
+          <div class="fw-bold lh-sm" style="font-size: 0.95rem;">EPCS Analytics</div>
+          <div class="text-white-50" style="font-size: 0.72rem;">ML Workforce Suite</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Overview</div>
+        <a href="{{ url_for('analytics.dashboard') }}" class="sidebar-link {% if request.endpoint == 'analytics.dashboard' %}active{% endif %}">
+          <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+        </a>
+
+        <div class="sidebar-section-label">Workforce</div>
+        <a href="{{ url_for('employees.list_employees') }}" class="sidebar-link {% if request.endpoint == 'employees.list_employees' %}active{% endif %}">
+          <i class="bi bi-people-fill"></i><span>Employees</span>
+        </a>
+        <a href="{{ url_for('employees.add_employee') }}" class="sidebar-link {% if request.endpoint == 'employees.add_employee' %}active{% endif %}">
+          <i class="bi bi-person-plus-fill"></i><span>Add Employee</span>
+        </a>
+        <a href="{{ url_for('employees.performance_analysis_hub') }}" class="sidebar-link {% if request.endpoint in ('employees.employee_details', 'employees.performance_analysis_hub') %}active{% endif %}">
+          <i class="bi bi-person-lines-fill"></i><span>Performance Analysis</span>
+        </a>
+
+        <div class="sidebar-section-label">Machine Learning</div>
+        <a href="{{ url_for('predictions.predictions_page') }}" class="sidebar-link {% if request.endpoint == 'predictions.predictions_page' %}active{% endif %}">
+          <i class="bi bi-stars"></i><span>ML Predictions</span>
+        </a>
+        <a href="{{ url_for('analytics.analytics_page') }}" class="sidebar-link {% if request.endpoint in ('analytics.analytics_page', 'analytics.reports_page') %}active{% endif %}">
+          <i class="bi bi-bar-chart-line-fill"></i><span>Analytics &amp; Reports</span>
+        </a>
+        <a href="{{ url_for('predictions.prediction_history') }}" class="sidebar-link {% if request.endpoint == 'predictions.prediction_history' %}active{% endif %}">
+          <i class="bi bi-clock-history"></i><span>Prediction History</span>
+        </a>
+        <a href="{{ url_for('analytics.model_evaluation') }}" class="sidebar-link {% if request.endpoint == 'analytics.model_evaluation' %}active{% endif %}">
+          <i class="bi bi-diagram-3-fill"></i><span>Model Evaluation</span>
+        </a>
+
+        <div class="sidebar-section-label">System</div>
+        <a href="{{ url_for('auth.settings') }}" class="sidebar-link {% if request.endpoint == 'auth.settings' %}active{% endif %}">
+          <i class="bi bi-gear-fill"></i><span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <form action="{{ url_for('auth.logout') }}" method="POST" class="m-0">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button type="submit" class="sidebar-link text-danger-emphasis">
+            <i class="bi bi-box-arrow-right text-danger"></i><span>Logout</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Main Vertical Scrolling Area -->
+    <div class="main-workspace">
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-2 flex-grow-1">
+          <button id="mobile-menu-btn" class="btn btn-outline-glass d-lg-none" type="button" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+
+          <div class="search-suggest-box flex-grow-1" style="max-width: 380px;">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-search"></i></span>
+              <input id="global-employee-search" type="search" class="form-control border-start-0" placeholder="Quick search employee by name or ID..." autocomplete="off" />
+            </div>
+            <div id="global-search-suggestions" class="search-suggest-dropdown"></div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <button id="water-toggle-btn" type="button" class="btn btn-sm btn-outline-glass" title="Toggle Water Ripple Effect">
+            <i class="bi bi-water text-primary"></i>
+          </button>
+          <button id="theme-toggle-btn" type="button" class="btn btn-sm btn-outline-glass" title="Switch Light/Dark Theme">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+          <div class="d-none sm:d-flex d-sm-flex align-items-center gap-2 ps-2 border-start">
+            <div class="rounded-circle bg-gradient-brand text-white d-grid place-items-center fw-bold" style="width: 32px; height: 32px; display: grid; place-items: center; font-size: 0.8rem;">
+              {{ (session.get('full_name', 'A'))[:1]|upper }}
+            </div>
+            <div class="d-none d-md-block lh-1">
+              <div class="small fw-semibold">{{ session.get('full_name', 'Administrator') }}</div>
+              <div class="text-muted" style="font-size: 0.7rem;">{{ session.get('role', 'admin')|capitalize }}</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="d-flex flex-column gap-2">
+              {% for category, msg in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm mb-0" role="alert">
+                  {{ msg }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% else %}
+    <div class="auth-shell">
+      {% block auth_content %}{% endblock %}
+    </div>
+  {% endif %}
+
+  <div id="epcs-toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/ripple.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

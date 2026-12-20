@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | {{ app_name }}{% endblock %}
+
+{% block content %}
+<!-- Section 1: Hero Header & Quick Actions -->
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <span class="badge bg-primary-subtle text-primary mb-2">Live Database &amp; ML Intelligence</span>
+        <h1 class="h3 fw-bold mb-1">Employee Performance Dashboard</h1>
+        <p class="text-muted mb-0 small">Monitor attendance, productivity, manager evaluations, and scikit-learn classifications in real time.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('employees.add_employee') }}" class="btn btn-electric btn-sm">
+          <i class="bi bi-person-plus-fill me-1"></i> Add Employee
+        </a>
+        <a href="{{ url_for('predictions.predictions_page') }}" class="btn btn-outline-glass btn-sm">
+          <i class="bi bi-stars text-primary me-1"></i> Predict Performance
+        </a>
+        <a href="{{ url_for('analytics.export_report', fmt='pdf') }}" class="btn btn-outline-glass btn-sm">
+          <i class="bi bi-file-earmark-pdf text-danger me-1"></i> Export PDF
+        </a>
+        <a href="{{ url_for('analytics.model_evaluation') }}" class="btn btn-outline-glass btn-sm">
+          <i class="bi bi-diagram-3 me-1"></i> Model Metrics
+        </a>
+      </div>
+    </div>
+
+    <!-- Search, Department & Date Filters -->
+    <form id="dashboard-filter-form" method="GET" action="{{ url_for('analytics.dashboard') }}" class="row g-2 mt-3 pt-3 border-top">
+      <div class="col-12 col-md-4">
+        <input type="text" name="search" class="form-control form-control-sm" value="{{ filters.search }}" placeholder="Filter by employee name, ID, or role..." />
+      </div>
+      <div class="col-6 col-md-3">
+        <select name="department" class="form-select form-select-sm">
+          <option value="">All Departments</option>
+          {% for dept in departments %}
+            <option value="{{ dept }}" {% if filters.department == dept %}selected{% endif %}>{{ dept }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <input type="date" name="date_from" class="form-control form-control-sm" value="{{ filters.date_from }}" title="Predictions From Date" />
+      </div>
+      <div class="col-6 col-md-2">
+        <input type="date" name="date_to" class="form-control form-control-sm" value="{{ filters.date_to }}" title="Predictions To Date" />
+      </div>
+      <div class="col-6 col-md-1 d-grid">
+        <button type="submit" class="btn btn-electric btn-sm">Apply</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Section 2: 8 Animated KPI Statistic Cards -->
+<section class="dashboard-section reveal-section">
+  <div class="kpi-grid">
+    <div class="glass-card kpi-card hover-lift">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Total Employees</div>
+          <div id="kpi-total-employees" class="kpi-value mt-1" data-counter="{{ dashboard.kpis.total_employees }}">{{ dashboard.kpis.total_employees }}</div>
+        </div>
+        <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-people-fill"></i></div>
+      </div>
+    </div>
+
+    <div class="glass-card kpi-card hover-lift">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Excellent Performers</div>
+          <div id="kpi-excellent" class="kpi-value mt-1 text-success" data-counter="{{ dashboard.kpis.excellent_performers }}">{{ dashboard.kpis.excellent_performers }}</div>
+        </div>
+        <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-award-fill"></i></div>
+      </div>
+    </div>
+
+    <div class="glass-card kpi-card hover-lift">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Good Performers</div>
+          <div id="kpi-good" class="kpi-value mt-1 text-primary" data-counter="{{ dashboard.kpis.good_performers }}">{{ dashboard.kpis.good_performers }}</div>
+        </div>
+        <div class="kpi-icon bg-info-subtle text-primary"><i class="bi bi-hand-thumbs-up-fill"></i></div>
+      </div>
+    </div>
+
+    <div class="glass-card kpi-card hover-lift">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Average Performers</div>
+          <div id="kpi-average" class="kpi-value mt-1 text-warning" data-counter="{{ dashboard.kpis.average_performers }}">{{ dashboard.kpis.average_performers }}</div>
+        </div>
+        <div class="kpi-icon bg-warning-subtle text-warning"><i class="bi bi-dash-circle-fill"></i></div>
+      </div>
+    </div>
+
+    <div class="glass-card kpi-card hover-lift">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Needs Improvement</div>
+          <div id="kpi-needs" class="kpi-value mt-1 text-danger" data-counter="{{ dashboard.kpis.needs_improvement }}">{{ dashboard.kpis.needs_improvement }}</div>
+        </div>
+        <div class="kpi-icon bg-danger-subtle text-danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      </div>
+    </div>
+
+    <div class="glass-card kpi-card hover-lift">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Total Predictions</div>
+          <div id="kpi-predictions" class="kpi-value mt-1" style="color: var(--purple-500);" data-counter="{{ dashboard.kpis.total_predictions }}">{{ dashboard.kpis.total_predictions }}</div>
+        </div>
+        <div class="kpi-icon" style="background: rgba(124, 58, 237, 0.14); color: var(--purple-500);"><i class="bi bi-cpu-fill"></i></div>
+      </div>
+    </div>
+
+    <div class="glass-card kpi-card hover-lift">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Avg Attendance</div>
+          <div id="kpi-attendance" class="kpi-value mt-1" data-counter="{{ dashboard.kpis.avg_attendance }}" data-suffix="%">{{ dashboard.kpis.avg_attendance }}%</div>
+        </div>
+        <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-calendar-check-fill"></i></div>
+      </div>
+    </div>
+
+    <div class="glass-card kpi-card hover-lift">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Avg Productivity</div>
+          <div id="kpi-productivity" class="kpi-value mt-1" data-counter="{{ dashboard.kpis.avg_productivity }}" data-suffix="%">{{ dashboard.kpis.avg_productivity }}%</div>
+        </div>
+        <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-lightning-charge-fill"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Performance Distribution & Attendance Overview -->
+<section class="dashboard-section reveal-section">
+  <div class="row g-3">
+    <div class="col-12 col-lg-5">
+      <div class="glass-card chart-card h-100">
+        <div class="section-header mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-0">Employee Performance Distribution</h2>
+            <div class="small text-muted">Latest classification share across active staff</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartPerformanceDistribution"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-7">
+      <div class="glass-card chart-card h-100">
+        <div class="section-header mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-0">Attendance Overview by Department</h2>
+            <div class="small text-muted">Calculated from (Days Present / Working Days) &times; 100</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartAttendanceOverview"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Productivity Comparison & Department-wise Performance -->
+<section class="dashboard-section reveal-section">
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <div class="glass-card chart-card h-100">
+        <div class="section-header mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-0">Productivity vs Evaluation Comparison</h2>
+            <div class="small text-muted">Recent employees productivity % vs evaluation score</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap tall">
+          <canvas id="chartProductivityComparison"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="glass-card chart-card h-100">
+        <div class="section-header mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-0">Department-Wise Performance Breakdown</h2>
+            <div class="small text-muted">Headcount distribution across performance categories</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap tall">
+          <canvas id="chartDepartmentPerformance"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Performance Trend & Category Distribution -->
+<section class="dashboard-section reveal-section">
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <div class="glass-card chart-card h-100">
+        <div class="section-header mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-0">Employee Performance Trend</h2>
+            <div class="small text-muted">Chronological trend of attendance, productivity &amp; evaluation scores</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartPerformanceTrend"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="glass-card chart-card h-100">
+        <div class="section-header mb-2">
+          <div>
+            <h2 class="h6 fw-bold mb-0">Performance Category Distribution</h2>
+            <div class="small text-muted">Total predictions logged by category</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartCategoryDistribution"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: Recently Classified Employees & Recent Activity -->
+<section class="dashboard-section reveal-section">
+  <div class="row g-3">
+    <div class="col-12 col-xl-8">
+      <div class="glass-card p-4 h-100">
+        <div class="section-header">
+          <div>
+            <h2 class="h6 fw-bold mb-0">Recently Classified Employees</h2>
+            <div class="small text-muted">Latest ML predictions stored in audit history</div>
+          </div>
+          <a href="{{ url_for('predictions.prediction_history') }}" class="btn btn-sm btn-outline-glass">View All</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr class="small text-muted text-uppercase">
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Inputs (A / P / Exp / Ev)</th>
+                <th>Category</th>
+                <th>Max Prob.</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for rec in dashboard.recently_classified %}
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ rec.employee_name or 'Ad-hoc' }}</div>
+                  <div class="small text-muted">{{ rec.employee_code or '—' }}</div>
+                </td>
+                <td>{{ rec.department or '—' }}</td>
+                <td class="small">{{ rec.attendance_pct }}% / {{ rec.productivity_pct }}% / {{ rec.experience_years }}y / {{ rec.evaluation_score }}</td>
+                <td>
+                  {% set cat_slug = rec.predicted_category|lower|replace(' ', '-') %}
+                  <span class="badge-category badge-{{ cat_slug }}">{{ rec.predicted_category }}</span>
+                </td>
+                <td class="fw-semibold">{{ (rec.max_probability * 100)|round(1) }}%</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5" class="text-center text-muted py-4">No predictions recorded yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <div class="glass-card p-4 h-100">
+        <div class="section-header">
+          <div>
+            <h2 class="h6 fw-bold mb-0">Recent Activity</h2>
+            <div class="small text-muted">Live audit trail</div>
+          </div>
+        </div>
+        <div class="d-flex flex-column gap-3">
+          {% for act in dashboard.recent_activity %}
+          <div class="d-flex gap-3 align-items-start pb-2 border-bottom">
+            <div class="rounded-circle bg-primary-subtle text-primary p-2 lh-1">
+              <i class="bi bi-activity"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="small fw-semibold">{{ act.action }}</div>
+              <div class="small text-muted">{{ act.details }}</div>
+              <div class="text-muted" style="font-size: 0.72rem;">{{ act.actor }} · {{ act.created_at }}</div>
+            </div>
+          </div>
+          {% else %}
+          <div class="text-muted small">No activity logged yet.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="dashboard-data-json" type="application/json">{{ dashboard|tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

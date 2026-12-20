@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Analytics & Reports | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Workforce Analytics &amp; Reports</h1>
+        <p class="text-muted small mb-0">Department performance aggregations, monthly summaries, and exportable database reports.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('analytics.export_report', fmt='pdf') }}" class="btn btn-electric btn-sm"><i class="bi bi-file-earmark-pdf me-1"></i> Export PDF</a>
+        <a href="{{ url_for('analytics.export_report', fmt='xlsx') }}" class="btn btn-outline-glass btn-sm"><i class="bi bi-file-earmark-excel text-success me-1"></i> Export Excel</a>
+        <a href="{{ url_for('analytics.export_report', fmt='csv') }}" class="btn btn-outline-glass btn-sm"><i class="bi bi-filetype-csv text-primary me-1"></i> Export CSV</a>
+        <a href="{{ url_for('analytics.reports_page') }}" class="btn btn-outline-glass btn-sm"><i class="bi bi-table me-1"></i> Reports Hub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Department Charts -->
+<section class="dashboard-section reveal-section">
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <div class="glass-card chart-card h-100">
+        <h2 class="h6 fw-bold mb-2">Department Avg Evaluation vs Productivity</h2>
+        <div class="chart-canvas-wrap"><canvas id="analyticsDeptChart"></canvas></div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="glass-card chart-card h-100">
+        <h2 class="h6 fw-bold mb-2">Overall Classification Share</h2>
+        <div class="chart-canvas-wrap"><canvas id="analyticsCategoryChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Department Statistics Table -->
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <h2 class="h6 fw-bold mb-3">Department-Wise Performance Statistics</h2>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr class="small text-muted text-uppercase">
+            <th>Department</th>
+            <th>Employees</th>
+            <th>Avg Attendance</th>
+            <th>Avg Productivity</th>
+            <th>Avg Evaluation</th>
+            <th>Avg Exp (Yrs)</th>
+            <th>Excellent</th>
+            <th>Good</th>
+            <th>Average</th>
+            <th>Needs Impr.</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in summary.dept_rows %}
+          <tr>
+            <td class="fw-bold">{{ row.department }}</td>
+            <td>{{ row.headcount }}</td>
+            <td>{{ row.avg_attendance }}%</td>
+            <td>{{ row.avg_productivity }}%</td>
+            <td>{{ row.avg_evaluation }}</td>
+            <td>{{ row.avg_experience }}</td>
+            <td class="text-success fw-semibold">{{ row.excellent }}</td>
+            <td class="text-primary fw-semibold">{{ row.good }}</td>
+            <td class="text-warning fw-semibold">{{ row.average }}</td>
+            <td class="text-danger fw-semibold">{{ row.needs_improvement }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="10" class="text-center text-muted py-4">No department records found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Monthly Performance Overview -->
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <h2 class="h6 fw-bold mb-3">Monthly Prediction &amp; Performance Overview</h2>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr class="small text-muted text-uppercase">
+            <th>Month</th>
+            <th>Predictions</th>
+            <th>Avg Attendance</th>
+            <th>Avg Productivity</th>
+            <th>Avg Evaluation</th>
+            <th>Excellent</th>
+            <th>Good</th>
+            <th>Average</th>
+            <th>Needs Impr.</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in summary.monthly_rows %}
+          <tr>
+            <td class="fw-bold">{{ m.month }}</td>
+            <td>{{ m.total_predictions }}</td>
+            <td>{{ m.avg_attendance }}%</td>
+            <td>{{ m.avg_productivity }}%</td>
+            <td>{{ m.avg_evaluation }}</td>
+            <td class="text-success fw-semibold">{{ m.excellent_count }}</td>
+            <td class="text-primary fw-semibold">{{ m.good_count }}</td>
+            <td class="text-warning fw-semibold">{{ m.average_count }}</td>
+            <td class="text-danger fw-semibold">{{ m.needs_improvement_count }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="9" class="text-center text-muted py-4">No monthly prediction data yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const c = window.EPCSCharts.getThemeColors();
+    const dp = {{ summary.base.charts.department_performance|tojson }};
+    const cat = {{ summary.base.charts.category_distribution|tojson }};
+
+    const deptCtx = document.getElementById("analyticsDeptChart");
+    if (deptCtx) {
+      new Chart(deptCtx, {
+        type: "bar",
+        data: {
+          labels: dp.labels,
+          datasets: [
+            { label: "Avg Productivity (%)", data: dp.avg_prod, backgroundColor: c.good, borderRadius: 6 },
+            { label: "Avg Evaluation", data: dp.avg_eval, backgroundColor: c.purple, borderRadius: 6 },
+          ],
+        },
+        options: window.EPCSCharts.baseOptions({
+          scales: {
+            x: { ticks: { color: c.text }, grid: { display: false } },
+            y: { ticks: { color: c.text }, grid: { color: c.grid }, min: 0, max: 100 },
+          },
+        }),
+      });
+    }
+
+    const catCtx = document.getElementById("analyticsCategoryChart");
+    if (catCtx) {
+      new Chart(catCtx, {
+        type: "doughnut",
+        data: {
+          labels: cat.labels,
+          datasets: [{
+            data: cat.values,
+            backgroundColor: [c.excellent, c.good, c.average, c.needsImprovement],
+            borderWidth: 2,
+            borderColor: "transparent",
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "62%",
+          plugins: { legend: { position: "bottom", labels: { color: c.text } } },
+        },
+      });
+    }
+  })();
+</script>
+{% endblock %}

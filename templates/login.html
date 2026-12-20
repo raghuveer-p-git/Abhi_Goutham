@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | {{ app_name }}{% endblock %}
+
+{% block auth_content %}
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+  <div class="row w-100 justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+      <div class="glass-card p-4 p-md-5 animate-fade-in">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="brand-mark" style="width: 48px; height: 48px; font-size: 1.25rem;">
+              <i class="bi bi-cpu-fill"></i>
+            </div>
+            <div>
+              <h1 class="h4 fw-bold mb-0">EPCS Admin Console</h1>
+              <p class="text-muted small mb-0">Employee Performance Classification</p>
+            </div>
+          </div>
+          <button id="theme-toggle-btn" type="button" class="btn btn-sm btn-outline-glass" title="Toggle Theme">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, msg in messages %}
+              <div class="alert alert-{{ category }} py-2 small" role="alert">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('auth.login', next=request.args.get('next', '')) }}" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold small">Administrator Username</label>
+            <div class="input-group">
+              <span class="input-group-text bg-transparent"><i class="bi bi-person-badge"></i></span>
+              <input id="username" name="username" type="text" class="form-control" placeholder="admin" required autofocus />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label fw-semibold small">Password</label>
+            <div class="input-group">
+              <span class="input-group-text bg-transparent"><i class="bi bi-shield-lock"></i></span>
+              <input id="password" name="password" type="password" class="form-control" placeholder="Enter password" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-electric w-100 py-2">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In Securely
+          </button>
+        </form>
+
+        <div class="disclaimer-banner mt-4 mb-0">
+          <div class="fw-semibold mb-1"><i class="bi bi-info-circle-fill text-primary me-1"></i> Default Administrator Credentials</div>
+          <div class="small">Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>Admin@123</code></div>
+          <div class="small text-muted mt-1">Move or click anywhere to experience the ambient water surface ripple effect.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Prediction History | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Prediction Audit History</h1>
+        <p class="text-muted small mb-0">Immutable log of every ML classification run. Previous predictions are never overwritten.</p>
+      </div>
+      <a href="{{ url_for('predictions.predictions_page') }}" class="btn btn-electric btn-sm">
+        <i class="bi bi-stars me-1"></i> New Prediction
+      </a>
+    </div>
+
+    <form method="GET" action="{{ url_for('predictions.prediction_history') }}" class="row g-2">
+      <div class="col-12 col-md-3">
+        <input type="text" name="search" class="form-control form-control-sm" value="{{ filters.search }}" placeholder="Search Employee Name or ID..." />
+      </div>
+      <div class="col-6 col-md-2">
+        <select name="category" class="form-select form-select-sm">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat }}" {% if filters.category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <select name="department" class="form-select form-select-sm">
+          <option value="">All Departments</option>
+          {% for dept in departments %}
+            <option value="{{ dept }}" {% if filters.department == dept %}selected{% endif %}>{{ dept }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <input type="date" name="date_from" class="form-control form-control-sm" value="{{ filters.date_from }}" />
+      </div>
+      <div class="col-6 col-md-2">
+        <input type="date" name="date_to" class="form-control form-control-sm" value="{{ filters.date_to }}" />
+      </div>
+      <div class="col-12 col-md-1 d-grid">
+        <button type="submit" class="btn btn-electric btn-sm">Filter</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr class="small text-muted text-uppercase">
+            <th>#</th>
+            <th>Employee</th>
+            <th>Department</th>
+            <th>Att%</th>
+            <th>Prod%</th>
+            <th>Exp</th>
+            <th>Eval</th>
+            <th>Predicted Category</th>
+            <th>Max Prob</th>
+            <th>Model</th>
+            <th>Timestamp</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rec in records %}
+          <tr>
+            <td class="small text-muted">{{ rec.id }}</td>
+            <td>
+              <div class="fw-semibold">{{ rec.employee_name or 'Ad-hoc' }}</div>
+              <div class="small text-muted">{{ rec.employee_code or '—' }}</div>
+            </td>
+            <td>{{ rec.department or '—' }}</td>
+            <td>{{ rec.attendance_pct }}%</td>
+            <td>{{ rec.productivity_pct }}%</td>
+            <td>{{ rec.experience_years }}y</td>
+            <td>{{ rec.evaluation_score }}</td>
+            <td>
+              {% set slug = rec.predicted_category|lower|replace(' ', '-') %}
+              <span class="badge-category badge-{{ slug }}">{{ rec.predicted_category }}</span>
+            </td>
+            <td class="fw-bold">{{ (rec.max_probability * 100)|round(1) }}%</td>
+            <td class="small text-muted">{{ rec.model_name }} (v{{ rec.model_version }})</td>
+            <td class="small">{{ rec.created_at }}</td>
+            <td>
+              <button type="button" class="btn btn-sm btn-outline-glass" data-bs-toggle="modal" data-bs-target="#histModal{{ rec.id }}">
+                <i class="bi bi-eye"></i>
+              </button>
+            </td>
+          </tr>
+
+          <!-- Detail Modal -->
+          <div class="modal fade" id="histModal{{ rec.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">Prediction Record #{{ rec.id }}</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="mb-3">
+                    <strong>{{ rec.employee_name }}</strong> ({{ rec.employee_code or 'Ad-hoc' }}) · {{ rec.department }}
+                    <div class="small text-muted">{{ rec.created_at }} · {{ rec.model_name }} v{{ rec.model_version }}</div>
+                  </div>
+                  <h6 class="small fw-bold text-uppercase text-muted">Class Probabilities</h6>
+                  {% for k, v in rec.probabilities.items() %}
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>{{ k }}</span><strong>{{ (v * 100)|round(2) }}%</strong>
+                  </div>
+                  {% endfor %}
+                  <div class="disclaimer-banner mt-3 mb-0 small">
+                    Class probabilities are not calibrated guarantees of correctness.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% else %}
+          <tr><td colspan="12" class="text-center text-muted py-4">No prediction records match your filters.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}ML Predictions | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="dashboard-section reveal-section">
+  <div class="glass-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <span class="badge bg-primary-subtle text-primary mb-1">Active Model: {{ model_info.selected_model }} (v{{ model_info.model_version }})</span>
+        <h1 class="h4 fw-bold mb-1">ML Employee Performance Predictor</h1>
+        <p class="text-muted small mb-0">Classify employees into Excellent, Good, Average, or Needs Improvement using Scikit-learn.</p>
+      </div>
+      <a href="{{ url_for('analytics.model_evaluation') }}" class="btn btn-outline-glass btn-sm">
+        <i class="bi bi-diagram-3 me-1"></i> View Model Evaluation
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="dashboard-section reveal-section">
+  <div class="row g-4">
+    <!-- Input Panel -->
+    <div class="col-12 col-lg-5">
+      <div class="glass-card p-4 h-100">
+        <h2 class="h6 fw-bold mb-3">Feature Inputs (4 Required Features)</h2>
+
+        <form id="ml-prediction-form" novalidate>
+          <div class="mb-3">
+            <label for="employee-prefill-select" class="form-label small fw-semibold">Link / Prefill Existing Employee (Optional)</label>
+            <select id="employee-prefill-select" class="form-select form-select-sm">
+              <option value="">-- Ad-hoc Assessment --</option>
+              {% for emp in employees %}
+                <option value="{{ emp.id }}"
+                        data-att="{{ emp.attendance_pct }}"
+                        data-prod="{{ emp.productivity_pct }}"
+                        data-exp="{{ emp.experience_years }}"
+                        data-eval="{{ emp.evaluation_score }}"
+                        {% if selected_employee and selected_employee.id == emp.id %}selected{% endif %}>
+                  {{ emp.employee_code }} - {{ emp.name }} ({{ emp.department }})
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+              <label for="pred-attendance">Attendance Percentage (0–100)</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="range" class="form-range flex-grow-1" min="0" max="100" step="0.5" data-sync-target="pred-attendance" value="{{ selected_employee.attendance_pct if selected_employee else 90 }}" />
+              <input id="pred-attendance" type="number" min="0" max="100" step="0.1" class="form-control form-control-sm" style="width: 88px;" value="{{ selected_employee.attendance_pct if selected_employee else 90 }}" required />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+              <label for="pred-productivity">Productivity Percentage (0–100)</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="range" class="form-range flex-grow-1" min="0" max="100" step="0.5" data-sync-target="pred-productivity" value="{{ selected_employee.productivity_pct if selected_employee else 85 }}" />
+              <input id="pred-productivity" type="number" min="0" max="100" step="0.1" class="form-control form-control-sm" style="width: 88px;" value="{{ selected_employee.productivity_pct if selected_employee else 85 }}" required />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+              <label for="pred-experience">Experience in Years (0–60)</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="range" class="form-range flex-grow-1" min="0" max="60" step="0.5" data-sync-target="pred-experience" value="{{ selected_employee.experience_years if selected_employee else 4 }}" />
+              <input id="pred-experience" type="number" min="0" max="60" step="0.5" class="form-control form-control-sm" style="width: 88px;" value="{{ selected_employee.experience_years if selected_employee else 4 }}" required />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+              <label for="pred-evaluation">Evaluation Score (0–100)</label>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="range" class="form-range flex-grow-1" min="0" max="100" step="0.5" data-sync-target="pred-evaluation" value="{{ selected_employee.evaluation_score if selected_employee else 86 }}" />
+              <input id="pred-evaluation" type="number" min="0" max="100" step="0.1" class="form-control form-control-sm" style="width: 88px;" value="{{ selected_employee.evaluation_score if selected_employee else 86 }}" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-electric w-100 py-2">
+            <i class="bi bi-cpu-fill me-1"></i> PREDICT PERFORMANCE
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Result Panel -->
+    <div class="col-12 col-lg-7">
+      <div class="glass-card p-4 h-100">
+        <div id="prediction-empty-state" class="text-center py-5">
+          <div class="display-5 text-primary mb-2"><i class="bi bi-stars"></i></div>
+          <h3 class="h5 fw-bold">Ready for Classification</h3>
+          <p class="text-muted small mx-auto" style="max-width: 420px;">
+            Adjust the four input features or select an employee, then click <strong>PREDICT PERFORMANCE</strong> to inspect class probabilities from the trained model.
+          </p>
+        </div>
+
+        <div id="prediction-loader" class="prediction-loader">
+          <div class="liquid-orb"></div>
+          <div class="fw-semibold">Running Scikit-learn Classification Pipeline...</div>
+          <div class="small text-muted">Computing class probabilities &amp; logging audit record</div>
+        </div>
+
+        <div id="prediction-result-card" style="display: none;">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 border-bottom mb-3">
+            <div>
+              <div class="small text-muted text-uppercase fw-semibold">Predicted Performance Category</div>
+              <div class="mt-2"><span id="result-category-badge" class="badge-category badge-excellent">Excellent</span></div>
+            </div>
+            <div class="text-end">
+              <div class="small text-muted">Maximum Class Probability</div>
+              <div id="result-max-prob" class="h2 fw-bold mb-0">0%</div>
+            </div>
+          </div>
+
+          <h3 class="h6 fw-bold mb-3">All Four Class Probabilities</h3>
+          <div id="result-probabilities-list" class="mb-4"></div>
+
+          <div class="row g-2 p-3 rounded-3 mb-3" style="background: var(--bg-subtle);">
+            <div class="col-6 col-sm-3"><div class="small text-muted">Attendance</div><div id="summary-att" class="fw-bold">-</div></div>
+            <div class="col-6 col-sm-3"><div class="small text-muted">Productivity</div><div id="summary-prod" class="fw-bold">-</div></div>
+            <div class="col-6 col-sm-3"><div class="small text-muted">Experience</div><div id="summary-exp" class="fw-bold">-</div></div>
+            <div class="col-6 col-sm-3"><div class="small text-muted">Evaluation</div><div id="summary-eval" class="fw-bold">-</div></div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between small text-muted mb-3">
+            <span><i class="bi bi-cpu me-1"></i> Model: <strong id="result-model-name">-</strong></span>
+            <span><i class="bi bi-clock me-1"></i> <span id="result-timestamp">-</span></span>
+          </div>
+
+          <div class="disclaimer-banner mb-0">
+            <i class="bi bi-exclamation-circle-fill text-primary me-1"></i>
+            <span id="result-disclaimer"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predictions.js') }}"></script>
+{% endblock %}
